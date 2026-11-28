@@ -150,31 +150,34 @@ public partial class MainGame : Node2D
 	
 	public async void OnLevelComplete(Node2D hedgie)
 	{
-		if (NumBuns == 3)
-		{	
-			globalSound.PlaySound("success");
-			if (levelNum <= MaxLevels) {
-				
-				var complete = GetNode<Node2D>("Complete");
-				complete.Show();
-				Button pB = GetNode<Button>("PillowButton");
-				Button startB = GetNode<Button>("StartButton");
-				Button stopB = GetNode<Button>("StopButton");
-				pB.Disabled = true;
-				startB.Disabled = true;
-				stopB.Disabled = true;
-				levelNum ++;
-				if (LevelsUnlocked < levelNum) {
-					LevelsUnlocked = levelNum;
+		if (!tutorial)
+		{
+			if (NumBuns == 3)
+			{	
+				globalSound.PlaySound("success");
+				if (levelNum <= MaxLevels) {
+					
+					var complete = GetNode<Node2D>("Complete");
+					complete.Show();
+					Button pB = GetNode<Button>("PillowButton");
+					Button startB = GetNode<Button>("StartButton");
+					Button stopB = GetNode<Button>("StopButton");
+					pB.Disabled = true;
+					startB.Disabled = true;
+					stopB.Disabled = true;
+					levelNum ++;
+					if (LevelsUnlocked < levelNum) {
+						LevelsUnlocked = levelNum;
+					}
+				}
+				else {
+					thanksScreen.Show();
 				}
 			}
-			else {
-				thanksScreen.Show();
+			else
+			{
+				GetNode<Node2D>("Unfinished").Show();
 			}
-		}
-		else
-		{
-			GetNode<Node2D>("Unfinished").Show();
 		}
 	}
 	
@@ -278,12 +281,17 @@ public partial class MainGame : Node2D
 
 	public async Task Tutorial()
 	{
+		Node2D spotlight = GetNode<Node2D>("Tutorial/Spotlight");
+		
 		//help maven!
+		spotlight.Position = new Vector2(0, -200);
+		spotlight.Show();
 		Button ok1 = GetNode<Button>("Tutorial/IntroTutorial/OkButton");
 		await ToSignal(ok1, Button.SignalName.Pressed);
 		GetNode<Control>("Tutorial/IntroTutorial").Hide();
 
 		//add pillow:
+		spotlight.Position = new Vector2(630, 130);
 		Control addTut = GetNode<Control>("Tutorial/AddTutorial");
 		addTut.Show();
 		Button pillowButton = GetNode<Button>("PillowButton");
@@ -291,6 +299,7 @@ public partial class MainGame : Node2D
 		addTut.Hide();
 
 		//place tutorial
+		spotlight.Hide();
 		Control placeTutorial = GetNode<Control>("Tutorial/PlaceTutorial");
 		placeTutorial.Show();
 		Button ok2 = GetNode<Button>("Tutorial/PlaceTutorial/OkButton");
@@ -298,17 +307,26 @@ public partial class MainGame : Node2D
 		placeTutorial.Hide();
 
 		//launch tutorial
+		spotlight.Position = new Vector2(930, 130);
+		spotlight.Show();
 		Control launchTut = GetNode<Control>("Tutorial/LaunchTutorial");
 		launchTut.Show();
-		Button ok3 = GetNode<Button>("Tutorial/LaunchTutorial/OkButton");
+		Button ok3 = GetNode<Button>("StartButton");
 		await ToSignal(ok3, Button.SignalName.Pressed);
 		launchTut.Hide();
 
 		//retreat tutorial
+		spotlight.Position = new Vector2(1230, 130);
 		Control retreatTutorial = GetNode<Control>("Tutorial/RetreatTutorial");
 		retreatTutorial.Show();
-		Button ok4 = GetNode<Button>("Tutorial/RetreatTutorial/OkButton");
+		Button ok4 = GetNode<Button>("StopButton");
 		await ToSignal(ok4, Button.SignalName.Pressed);
 		retreatTutorial.Hide();
+
+		//end tutorial
+		spotlight.Hide();
+		tutorial = false;
+		OnRetreatButtonClick();
+		GetNode<Hedgie>("Hedgie").OnStopPhysics();
 	}
 }

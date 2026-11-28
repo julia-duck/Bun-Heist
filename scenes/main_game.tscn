@@ -82,18 +82,18 @@ centered = false
 [node name="Unfinished" type="Node2D" parent="." unique_id=1132794680]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="Unfinished" unique_id=62252393]
-offset_left = 580.0
+[node name="ColorRect" type="Panel" parent="Unfinished" unique_id=1077464554]
+offset_left = 570.0
 offset_top = 468.0
-offset_right = 1280.0
+offset_right = 1290.0
 offset_bottom = 642.0
-color = Color(0, 0, 0, 1)
+theme_override_styles/panel = ExtResource("5_wdxbp")
 
 [node name="Label" type="Label" parent="Unfinished/ColorRect" unique_id=892727957]
 layout_mode = 0
 offset_left = 36.0
 offset_top = 40.0
-offset_right = 657.0
+offset_right = 684.0
 offset_bottom = 127.0
 theme_override_font_sizes/font_size = 30
 text = "Get all 3 buns to continue to the next level!
@@ -178,13 +178,8 @@ position = Vector2(945, 663)
 [node name="Bun3" parent="." unique_id=760328884 instance=ExtResource("11_5cypo")]
 position = Vector2(1236, 859)
 
-[node name="Baker" parent="." unique_id=1343255551 instance=ExtResource("12_o6v7o")]
-position = Vector2(2324, 576)
-
-[node name="BakerAni" type="AnimationPlayer" parent="." unique_id=249938931]
-libraries/ = SubResource("AnimationLibrary_sp04v")
-
 [node name="Tutorial" type="Node2D" parent="." unique_id=567130947]
+visible = false
 
 [node name="GhostPillow" type="Sprite2D" parent="Tutorial" unique_id=174981588]
 modulate = Color(1, 1, 1, 0.39215687)
@@ -195,9 +190,8 @@ texture = ExtResource("3_ikqpi")
 vframes = 5
 
 [node name="Spotlight" type="Sprite2D" parent="Tutorial" unique_id=1090334608]
-visible = false
 self_modulate = Color(1, 1, 1, 0.60784316)
-position = Vector2(971, 439)
+position = Vector2(0, -200)
 texture = ExtResource("3_x3ega")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Tutorial" unique_id=452913686]
@@ -210,7 +204,7 @@ centered = false
 offset_left = 658.0
 offset_top = 390.0
 offset_right = 1242.0
-offset_bottom = 564.0
+offset_bottom = 605.0
 mouse_filter = 2
 theme_override_styles/panel = ExtResource("5_wdxbp")
 
@@ -222,7 +216,8 @@ offset_top = 40.0
 offset_right = 586.0
 offset_bottom = 127.0
 theme_override_font_sizes/font_size = 30
-text = "Help Mavin collect all the hot cross buns without getting caught!"
+text = "Help Mavin collect all the hot cross buns AND make it back to the start without getting caught!"
+horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="OkButton" type="Button" parent="Tutorial/IntroTutorial" unique_id=929169729]
@@ -305,15 +300,6 @@ text = "Click to launch when you're ready!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="OkButton" type="Button" parent="Tutorial/LaunchTutorial" unique_id=605271495]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 185.0
-offset_right = 207.0
-offset_bottom = 293.0
-icon = ExtResource("6_on6n6")
-flat = true
-
 [node name="RetreatTutorial" type="Panel" parent="Tutorial" unique_id=1351326335]
 visible = false
 offset_left = 1119.0
@@ -335,14 +321,11 @@ text = "Click to reset Maven's position (after launching)!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="OkButton" type="Button" parent="Tutorial/RetreatTutorial" unique_id=937930643]
-layout_mode = 0
-offset_left = 92.0
-offset_top = 185.0
-offset_right = 207.0
-offset_bottom = 293.0
-icon = ExtResource("6_on6n6")
-flat = true
+[node name="Baker" parent="." unique_id=1343255551 instance=ExtResource("12_o6v7o")]
+position = Vector2(2324, 576)
+
+[node name="BakerAni" type="AnimationPlayer" parent="." unique_id=249938931]
+libraries/ = SubResource("AnimationLibrary_sp04v")
 
 [node name="Caught" type="Sprite2D" parent="." unique_id=1848337620]
 z_index = 3
