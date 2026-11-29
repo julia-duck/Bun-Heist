@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://76qvbomacar5"]
 
 [ext_resource type="Texture2D" uid="uid://d0yvknsdros5g" path="res://assets/pool_background.png" id="1_2yk36"]
+[ext_resource type="Script" uid="uid://bcrx8e3irhqa6" path="res://scripts/MainGame2.cs" id="1_a2s5w"]
 [ext_resource type="Texture2D" uid="uid://syttesecd7ob" path="res://assets/water.png" id="2_i7p2m"]
 
-[node name="main_game_2" type="Node2D" unique_id=1587803338]
+[node name="MainGame2" type="Node2D" unique_id=1587803338]
+script = ExtResource("1_a2s5w")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=19366941]
 texture = ExtResource("1_2yk36")
