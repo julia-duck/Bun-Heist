@@ -156,7 +156,6 @@ public partial class MainGame : Node2D
 			{	
 				globalSound.PlaySound("success");
 				if (levelNum <= MaxLevels) {
-					
 					var complete = GetNode<Node2D>("Complete");
 					complete.Show();
 					Button pB = GetNode<Button>("PillowButton");

@@ -14,15 +14,17 @@ public partial class LevelNum : Button
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if (Input.IsActionPressed("select_level")) {
-			if (MainGame.LevelsUnlocked >= ButtonNum) {
-				Disabled = false;
-				Show();
-			}
-			else {
-				Disabled = true;
-				Hide();
-			}
+		
+	}
+	public void OnLevelSelectOpen()
+	{
+		if (MainGame.LevelsUnlocked >= ButtonNum) {
+			Disabled = false;
+			Show();
+		}
+		else {
+			Disabled = true;
+			Hide();
 		}
 	}
 	public void OnButtonPressed() {

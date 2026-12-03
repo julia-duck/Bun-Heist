@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://ckwoittw30t4c" path="res://assets/continue.png" id="20_yu8cv"]
 [ext_resource type="Texture2D" uid="uid://cia1t4kkqc51m" path="res://assets/thanks_for_playing.png" id="22_5wboo"]
 [ext_resource type="PackedScene" uid="uid://iuoe3r6t2paw" path="res://scenes/level_select_screen.tscn" id="23_6de02"]
+[ext_resource type="Texture2D" uid="uid://dag35mljn38e7" path="res://assets/level_select_button.png" id="24_dcudo"]
 
 [sub_resource type="Animation" id="Animation_wjob3"]
 length = 0.001
@@ -81,6 +82,7 @@ centered = false
 
 [node name="Unfinished" type="Node2D" parent="." unique_id=1132794680]
 visible = false
+z_index = 4096
 
 [node name="ColorRect" type="Panel" parent="Unfinished" unique_id=1077464554]
 offset_left = 570.0
@@ -158,14 +160,17 @@ text = "stop/reset"
 [node name="Pillow1" parent="." unique_id=932516903 instance=ExtResource("1_d2op2")]
 z_index = 100
 position = Vector2(695, 315)
+pillowNum = 1
 
 [node name="Pillow2" parent="." unique_id=827920782 instance=ExtResource("1_d2op2")]
 z_index = 100
 position = Vector2(695, 314)
+pillowNum = 2
 
 [node name="Pillow3" parent="." unique_id=133698856 instance=ExtResource("1_d2op2")]
 z_index = 100
 position = Vector2(694, 312)
+pillowNum = 3
 
 [node name="Floor" parent="." unique_id=1801645969 instance=ExtResource("7_wi4c7")]
 
@@ -333,21 +338,28 @@ position = Vector2(960, 1080)
 texture = ExtResource("13_wjob3")
 
 [node name="Complete" type="Sprite2D" parent="." unique_id=786887332]
-visible = false
 z_index = 200
 position = Vector2(0, 400)
 texture = ExtResource("19_5luka")
 centered = false
 
 [node name="Button" type="Button" parent="Complete" unique_id=934767500]
-offset_left = 732.0
+offset_left = 894.0
 offset_top = 370.0
-offset_right = 1087.0
+offset_right = 1249.0
 offset_bottom = 529.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ibnub")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5wboo")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_6de02")
 icon = ExtResource("20_yu8cv")
+
+[node name="Button2" type="Button" parent="Complete" unique_id=159343073]
+offset_left = 481.0
+offset_top = 368.0
+offset_right = 836.0
+offset_bottom = 527.0
+icon = ExtResource("24_dcudo")
+flat = true
 
 [node name="BunCounter" type="Node2D" parent="." unique_id=1795091298]
 
@@ -400,3 +412,4 @@ visible = false
 [connection signal="pressed" from="StopButton" to="Pillow2" method="OnStop"]
 [connection signal="pressed" from="StopButton" to="Pillow3" method="OnStop"]
 [connection signal="pressed" from="Complete/Button" to="." method="SetupLevel"]
+[connection signal="pressed" from="Complete/Button2" to="Settings" method="OnLevelSelectPressed"]
