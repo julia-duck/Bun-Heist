@@ -16,9 +16,13 @@ public partial class Hedgie : CharacterBody2D
 	public int CushionBounciness = 1000;
 	
 	public const float Speed = 300.0f;
+	public const float BuoyancyConst = 0.015f;
+	public const float WaterSlowDown = 0.99f;
+	public const int WaterY = 800;
 	public float Gravity = 0.0003F;
 	public bool EnablePhysics = false;
 	public GlobalSound globalSound;
+	public bool underwater = false;
 
 	public override void _Ready()
 	{
@@ -31,9 +35,17 @@ public partial class Hedgie : CharacterBody2D
 		{
 			Godot.Vector2 velocity = Velocity;
 			// Add the gravity.
+			Godot.Vector2 accel = Godot.Vector2.Zero;
 			if (!IsOnFloor())
 			{
 				velocity += GetGravity() * (float)delta;
+			}
+			if (underwater)
+			{
+				var depth = (Position.Y - WaterY); //0 when hedgie is at top of water
+				float WaterAccel = -(float) BuoyancyConst * depth * GetGravity().Y * (float) delta;
+				velocity += new Godot.Vector2(0, WaterAccel);
+				velocity *= WaterSlowDown;
 			}
 			Velocity = velocity;
 			MoveAndSlide();
@@ -60,19 +72,6 @@ public partial class Hedgie : CharacterBody2D
 				}
 			}
 		}
-
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
-		//Vector2 direction = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down");
-		//if (direction != Vector2.Zero)
-		//{
-			//velocity.X = direction.X * Speed;
-		//}
-		//else
-		//{
-			//velocity.X = Mathf.MoveToward(Velocity.X, 0, Speed);
-		//}
-
 	}
 
 	public void OnStartPhysics()
@@ -89,8 +88,15 @@ public partial class Hedgie : CharacterBody2D
 	}
 	public void OnFinishLevel(Node2D player)
 	{
-		// MainGame.levelNum++;
-		// GetNode<MainGame>("..").SetupLevel();
 		EnablePhysics = false;
+	}
+
+	public void OnEnterWater(Node2D hedgie)
+	{
+		underwater = true;
+	}
+	public void OnExitWater(Node2D hedgie)
+	{
+		underwater = false;
 	}
 }

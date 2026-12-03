@@ -3,14 +3,304 @@
 [ext_resource type="Texture2D" uid="uid://d0yvknsdros5g" path="res://assets/pool_background.png" id="1_2yk36"]
 [ext_resource type="Script" uid="uid://bcrx8e3irhqa6" path="res://scripts/MainGame2.cs" id="1_a2s5w"]
 [ext_resource type="Texture2D" uid="uid://syttesecd7ob" path="res://assets/water.png" id="2_i7p2m"]
+[ext_resource type="Texture2D" uid="uid://be6mubuv0t767" path="res://assets/filter.png" id="3_56dwf"]
+[ext_resource type="PackedScene" uid="uid://ckquios0bji5f" path="res://scenes/window.tscn" id="3_i7gl5"]
+[ext_resource type="Texture2D" uid="uid://bghm06hateewi" path="res://assets/arrow.png" id="4_hta7q"]
+[ext_resource type="PackedScene" uid="uid://dbshxkwukni22" path="res://scenes/pillow.tscn" id="4_inhdt"]
+[ext_resource type="PackedScene" uid="uid://bow0i8d0evwfe" path="res://scenes/floor.tscn" id="5_4ja7t"]
+[ext_resource type="PackedScene" uid="uid://ceb2khe5etvmo" path="res://scenes/hedgie.tscn" id="5_mtpnv"]
+[ext_resource type="Texture2D" uid="uid://biw0qwfwtmg8f" path="res://assets/bun_sillouette.png" id="6_kgact"]
+[ext_resource type="PackedScene" uid="uid://bjbttpvo61v0" path="res://scenes/box.tscn" id="6_om0in"]
+[ext_resource type="Texture2D" uid="uid://dab65me4etgko" path="res://assets/bun.png" id="7_qoq7a"]
+[ext_resource type="Texture2D" uid="uid://bodsobcf511fr" path="res://assets/caught.png" id="8_pf377"]
+[ext_resource type="Texture2D" uid="uid://cgmgpxa5ryu7n" path="res://assets/pool_baker.png" id="9_bitv8"]
+[ext_resource type="PackedScene" uid="uid://yxyf6cwlacvh" path="res://scenes/donut.tscn" id="12_8780a"]
+[ext_resource type="PackedScene" uid="uid://dx047xshvosb5" path="res://scenes/bun.tscn" id="12_jka84"]
+[ext_resource type="PackedScene" uid="uid://cyuihgsv3evhs" path="res://scenes/pillow_button.tscn" id="13_voohx"]
+[ext_resource type="PackedScene" uid="uid://1moagmc7avfo" path="res://scenes/start_button.tscn" id="14_jka84"]
+[ext_resource type="PackedScene" uid="uid://poc02j64xflg" path="res://scenes/stop_button.tscn" id="15_k44c1"]
+[ext_resource type="StyleBox" uid="uid://dolh240kpf2rr" path="res://scenes/text_panel.tres" id="15_mc0bl"]
+[ext_resource type="Texture2D" uid="uid://baq6er1gien8h" path="res://assets/level_complete.png" id="17_k44c1"]
+[ext_resource type="Texture2D" uid="uid://ckwoittw30t4c" path="res://assets/continue.png" id="18_1aejc"]
+[ext_resource type="Texture2D" uid="uid://dag35mljn38e7" path="res://assets/level_select_button.png" id="19_mc0bl"]
+[ext_resource type="PackedScene" uid="uid://cl4mc46qh3p6p" path="res://scenes/settings.tscn" id="21_56dwf"]
+[ext_resource type="PackedScene" uid="uid://iuoe3r6t2paw" path="res://scenes/level_select_screen.tscn" id="22_hta7q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jif1a"]
+size = Vector2(1920, 440)
+
+[sub_resource type="Animation" id="Animation_wjob3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Baker:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2324, 576)]
+}
+
+[sub_resource type="Animation" id="Animation_8xp80"]
+resource_name = "caught"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Baker:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(2324, 576), Vector2(1700, 576)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_56dwf"]
+_data = {
+&"RESET": SubResource("Animation_wjob3"),
+&"caught": SubResource("Animation_8xp80")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hta7q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8780a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6k06n"]
 
 [node name="MainGame2" type="Node2D" unique_id=1587803338]
 script = ExtResource("1_a2s5w")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=19366941]
+position = Vector2(0, -225)
 texture = ExtResource("1_2yk36")
 centered = false
 
-[node name="Water(make scene later)" type="Sprite2D" parent="." unique_id=1973167990]
+[node name="Background2" type="Sprite2D" parent="." unique_id=1885126236]
+position = Vector2(0, -200)
+texture = ExtResource("3_56dwf")
+centered = false
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=969225604]
+position = Vector2(1430, 250)
+rotation = -0.5235988
+texture = ExtResource("4_hta7q")
+centered = false
+
+[node name="Window" parent="." unique_id=754531406 instance=ExtResource("3_i7gl5")]
+position = Vector2(1448, 50)
+scale = Vector2(7, 1)
+
+[node name="Walls" type="Node" parent="." unique_id=1867592704]
+
+[node name="Ceiling" parent="Walls" unique_id=61419014 instance=ExtResource("6_om0in")]
+position = Vector2(960, -1125)
+rotation = -0.0035917722
+scale = Vector2(5, 5)
+
+[node name="Wall" parent="Walls" unique_id=532559910 instance=ExtResource("6_om0in")]
+position = Vector2(-675, 600)
+scale = Vector2(3, 3)
+
+[node name="Wall3" parent="Walls" unique_id=42835178 instance=ExtResource("6_om0in")]
+visible = false
+position = Vector2(-577, 1354)
+scale = Vector2(3, 3)
+
+[node name="Wall4" parent="Walls" unique_id=1428911306 instance=ExtResource("6_om0in")]
+visible = false
+position = Vector2(2499, 1354)
+scale = Vector2(3, 3)
+
+[node name="Wall2" parent="Walls" unique_id=1268850092 instance=ExtResource("6_om0in")]
+position = Vector2(2595, 600)
+scale = Vector2(3, 3)
+
+[node name="PillowButton" parent="." unique_id=761076655 instance=ExtResource("13_voohx")]
+offset_left = 45.0
+offset_top = 30.0
+offset_right = 275.0
+offset_bottom = 130.0
+
+[node name="StartButton" parent="." unique_id=1275617812 instance=ExtResource("14_jka84")]
+offset_left = 345.0
+offset_top = 30.0
+offset_right = 575.0
+offset_bottom = 130.0
+
+[node name="StopButton" parent="." unique_id=1962710885 instance=ExtResource("15_k44c1")]
+offset_left = 645.0
+offset_top = 30.0
+offset_right = 875.0
+offset_bottom = 130.0
+text = "stop/reset"
+
+[node name="Pillow1" parent="." unique_id=827920782 instance=ExtResource("4_inhdt")]
+z_index = 100
+position = Vector2(695, 315)
+pillowNum = 1
+
+[node name="Pillow2" parent="." unique_id=1413103718 instance=ExtResource("4_inhdt")]
+z_index = 100
+position = Vector2(695, 314)
+pillowNum = 2
+
+[node name="Pillow3" parent="." unique_id=1146193456 instance=ExtResource("4_inhdt")]
+z_index = 100
+position = Vector2(694, 312)
+pillowNum = 3
+
+[node name="Floor" parent="." unique_id=1801645969 instance=ExtResource("5_4ja7t")]
+position = Vector2(0, 160)
+
+[node name="Hedgie" parent="." unique_id=415763027 instance=ExtResource("5_mtpnv")]
+position = Vector2(1700, 183)
+collision_mask = 121
+StartX = 1700
+StartY = 184
+StartVelocity = -350
+
+[node name="Water" type="Area2D" parent="." unique_id=1684244233]
+collision_layer = 64
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water" unique_id=813881150]
+position = Vector2(960, 980)
+shape = SubResource("RectangleShape2D_jif1a")
+debug_color = Color(0.31791767, 0.57672125, 0.6681891, 0.41960785)
+
+[node name="WaterSprite" type="Sprite2D" parent="Water" unique_id=1973167990]
+position = Vector2(0, -210)
 texture = ExtResource("2_i7p2m")
 centered = false
+
+[node name="Donut" parent="." unique_id=1275240357 instance=ExtResource("12_8780a")]
+position = Vector2(1407, 338)
+
+[node name="Donut2" parent="." unique_id=99378329 instance=ExtResource("12_8780a")]
+position = Vector2(-368, -312)
+
+[node name="Bun1" parent="." unique_id=1610711815 instance=ExtResource("12_jka84")]
+position = Vector2(729, 868)
+underwater = true
+
+[node name="Bun2" parent="." unique_id=404368310 instance=ExtResource("12_jka84")]
+position = Vector2(988, 665)
+
+[node name="Bun3" parent="." unique_id=639973914 instance=ExtResource("12_jka84")]
+position = Vector2(1236, 859)
+underwater = true
+
+[node name="Baker" type="Sprite2D" parent="." unique_id=922491391]
+z_index = 3
+position = Vector2(2324, 576)
+texture = ExtResource("9_bitv8")
+
+[node name="BakerAni" type="AnimationPlayer" parent="." unique_id=1619620664]
+libraries/ = SubResource("AnimationLibrary_56dwf")
+
+[node name="Caught" type="Sprite2D" parent="." unique_id=208331069]
+visible = false
+z_index = 3
+position = Vector2(960, 1080)
+texture = ExtResource("8_pf377")
+
+[node name="Unfinished" type="Node2D" parent="." unique_id=1067222782]
+visible = false
+z_index = 4096
+
+[node name="ColorRect" type="Panel" parent="Unfinished" unique_id=2000354416]
+offset_left = 570.0
+offset_top = 468.0
+offset_right = 1290.0
+offset_bottom = 642.0
+theme_override_styles/panel = ExtResource("15_mc0bl")
+
+[node name="Label" type="Label" parent="Unfinished/ColorRect" unique_id=1963808982]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 40.0
+offset_right = 684.0
+offset_bottom = 127.0
+theme_override_font_sizes/font_size = 30
+text = "Get all 3 buns to continue to the next level!
+(Press \"retreat\" to retry)"
+
+[node name="BunCounter" type="Node2D" parent="." unique_id=1059675528]
+
+[node name="Sillou1" type="Sprite2D" parent="BunCounter" unique_id=1174182570]
+position = Vector2(95, 1112.5)
+texture = ExtResource("6_kgact")
+
+[node name="Sillou2" type="Sprite2D" parent="BunCounter" unique_id=516659464]
+position = Vector2(235, 1112.5)
+texture = ExtResource("6_kgact")
+
+[node name="Sillou3" type="Sprite2D" parent="BunCounter" unique_id=186299637]
+position = Vector2(375, 1112.5)
+texture = ExtResource("6_kgact")
+
+[node name="BunGet1" type="Sprite2D" parent="BunCounter" unique_id=252515069]
+position = Vector2(95, 1112.5)
+texture = ExtResource("7_qoq7a")
+
+[node name="BunGet2" type="Sprite2D" parent="BunCounter" unique_id=242109362]
+position = Vector2(235, 1112.5)
+texture = ExtResource("7_qoq7a")
+
+[node name="BunGet3" type="Sprite2D" parent="BunCounter" unique_id=461777853]
+position = Vector2(375, 1112.5)
+texture = ExtResource("7_qoq7a")
+
+[node name="Complete" type="Sprite2D" parent="." unique_id=1948565369]
+visible = false
+z_index = 200
+position = Vector2(0, 400)
+texture = ExtResource("17_k44c1")
+centered = false
+
+[node name="Button" type="Button" parent="Complete" unique_id=1919202383]
+offset_left = 894.0
+offset_top = 370.0
+offset_right = 1249.0
+offset_bottom = 529.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hta7q")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8780a")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6k06n")
+icon = ExtResource("18_1aejc")
+
+[node name="Button2" type="Button" parent="Complete" unique_id=1160652193]
+offset_left = 481.0
+offset_top = 368.0
+offset_right = 836.0
+offset_bottom = 527.0
+icon = ExtResource("19_mc0bl")
+flat = true
+
+[node name="Settings" parent="." unique_id=591347673 instance=ExtResource("21_56dwf")]
+
+[node name="LevelSelectScreen" parent="." unique_id=1675235508 instance=ExtResource("22_hta7q")]
+visible = false
+
+[connection signal="body_entered" from="Window" to="." method="OnLevelComplete"]
+[connection signal="body_entered" from="Window" to="Hedgie" method="OnFinishLevel"]
+[connection signal="pressed" from="PillowButton" to="." method="OnPillowButtonClick"]
+[connection signal="pressed" from="StartButton" to="." method="OnStartButtonClick"]
+[connection signal="pressed" from="StartButton" to="Pillow1" method="OnStart"]
+[connection signal="pressed" from="StartButton" to="Pillow2" method="OnStart"]
+[connection signal="pressed" from="StartButton" to="Pillow3" method="OnStart"]
+[connection signal="pressed" from="StartButton" to="Hedgie" method="OnStartPhysics"]
+[connection signal="pressed" from="StopButton" to="." method="OnRetreatButtonClick"]
+[connection signal="pressed" from="StopButton" to="Pillow1" method="OnStop"]
+[connection signal="pressed" from="StopButton" to="Pillow2" method="OnStop"]
+[connection signal="pressed" from="StopButton" to="Pillow3" method="OnStop"]
+[connection signal="pressed" from="StopButton" to="Hedgie" method="OnStopPhysics"]
+[connection signal="Lose" from="Hedgie" to="." method="OnLose"]
+[connection signal="body_entered" from="Water" to="Hedgie" method="OnEnterWater"]
+[connection signal="body_exited" from="Water" to="Hedgie" method="OnExitWater"]
+[connection signal="pressed" from="Complete/Button" to="." method="SetupLevel"]
+[connection signal="pressed" from="Complete/Button2" to="Settings" method="OnLevelSelectPressed"]

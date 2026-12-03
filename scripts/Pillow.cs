@@ -69,8 +69,18 @@ public partial class Pillow : StaticBody2D
 		moveable = false;
 		GetNode<Node2D>("Buttons").Hide();
 		
-		//for hint system
-		if (GetNode<MainGame>("..").pillowsUsed[pillowNum-1]) {
+		//for hint system //=
+		var parent = GetParent();
+		bool print = false;
+		if (parent.Name == "MainGame")
+		{
+			print = GetNode<MainGame>("..").pillowsUsed[pillowNum-1];
+		}
+		else
+		{
+			print = GetNode<MainGame2>("..").pillowsUsed[pillowNum-1];
+		}
+		if (print) {
 			GD.Print("Pillow " + pillowNum);
 			GD.Print("Rotation: " + Rotation);
 			GD.Print("Coordinates: (" + Position.X + ", " + Position.Y + ")");			
@@ -95,9 +105,18 @@ public partial class Pillow : StaticBody2D
 	{
 		if (moveable)
 		{
-			MainGame root = GetNode<MainGame>("..");
-			root.pillowsUsed[pillowNum-1] = false;
-			root.CurPillowNum --;
+			if (GetParent().Name == "MainGame")
+			{
+			 	MainGame root = GetNode<MainGame>("..");
+				root.pillowsUsed[pillowNum-1] = false;
+				root.CurPillowNum --;
+			}
+			else
+			{
+			 	MainGame2 root = GetNode<MainGame2>("..");
+				root.pillowsUsed[pillowNum-1] = false;
+				root.CurPillowNum --;
+			}
 		}
 	}
 	public void Disable()

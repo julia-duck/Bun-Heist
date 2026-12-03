@@ -3,10 +3,16 @@ using System;
 
 public partial class Bun : Area2D
 {
+	[Export]
+	public bool underwater {get; set;} = false;
 	public GlobalSound globalSound;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		if (underwater)
+		{
+			GetNode<Node2D>("Bubble").Show();
+		}
 		globalSound = GetNode<GlobalSound>("/root/GlobalSound");
 		Show();
 	}
@@ -21,8 +27,16 @@ public partial class Bun : Area2D
 		Hide();
 		CollisionShape2D colShape = GetNode<CollisionShape2D>("CollisionShape2D");
 		colShape.SetDeferred("disabled", true);
-		MainGame par = GetNode<MainGame>("..");
-		par.NumBuns++;
+		if (GetParent().Name == "MainGame")
+		{
+			MainGame par = GetNode<MainGame>("..");
+			par.NumBuns++;
+		}
+		else
+		{
+			MainGame2 par = GetNode<MainGame2>("..");
+			par.NumBuns++;
+		}
 		globalSound.PlaySound("collect_bun");
 	}
 	public void EnableShape() {
