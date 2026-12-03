@@ -14,7 +14,7 @@ public partial class MainGame : Node2D
 	public Bun bun1;
 	public Bun bun2;
 	public Bun bun3;
-	public static int levelNum = 1;
+	public static int levelNum = 2;
 	
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 7;
@@ -115,6 +115,8 @@ public partial class MainGame : Node2D
 
 	public void OnStartButtonClick()
 	{
+		GD.Print("Level " + levelNum);
+		GD.Print("---------------------");
 		OnRetreatButtonClick();
 		GetNode<Button>("PillowButton").Disabled = true;
 	}

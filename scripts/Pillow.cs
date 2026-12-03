@@ -68,6 +68,14 @@ public partial class Pillow : StaticBody2D
 	public void OnStart() {
 		moveable = false;
 		GetNode<Node2D>("Buttons").Hide();
+		
+		//for hint system
+		if (GetNode<MainGame>("..").pillowsUsed[pillowNum-1]) {
+			GD.Print("Pillow " + pillowNum);
+			GD.Print("Rotation: " + Rotation);
+			GD.Print("Coordinates: (" + Position.X + ", " + Position.Y + ")");			
+		}
+		
 	}
 
 	public void OnStop() {
