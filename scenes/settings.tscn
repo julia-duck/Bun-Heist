@@ -30,6 +30,7 @@ icon = ExtResource("1_5p8wc")
 flat = true
 
 [node name="Panel" type="Panel" parent="." unique_id=1952396027]
+visible = false
 offset_left = 867.0
 offset_top = 127.0
 offset_right = 1767.0

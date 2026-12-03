@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://m1yl47o7pwdr"]
+
+[ext_resource type="Texture2D" uid="uid://d3bakp042q08e" path="res://assets/cushions.png" id="1_veg83"]
+[ext_resource type="Script" uid="uid://bs6d4i8p5r43w" path="res://scripts/GhostPillow.cs" id="2_lcxaw"]
+
+[node name="GhostPillow" type="Sprite2D" unique_id=1165751980]
+modulate = Color(1, 1, 1, 0.47843137)
+texture = ExtResource("1_veg83")
+vframes = 5
+script = ExtResource("2_lcxaw")

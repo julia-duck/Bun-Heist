@@ -14,8 +14,10 @@ public partial class MainGame : Node2D
 	public Bun bun1;
 	public Bun bun2;
 	public Bun bun3;
-	public static int levelNum = 2;
+	public int HintNum = 0;
 	
+	
+	public static int levelNum = 1;
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 7;
 	public static bool tutorial = false;
@@ -150,6 +152,35 @@ public partial class MainGame : Node2D
 		}
 	}
 	
+	public void GiveHint() {
+		if (HintNum < MaxPillowNum) {
+			HintNum++;
+			for (int i = 1; i <= 3; i++) {
+				GetNode<GhostPillow>("GhostPillow" + i).ShowPillowHint();
+			}
+			if (!HasHint(levelNum, HintNum + 1)) {
+				GetNode<Button>("HintButton").Hide();
+			}
+		}
+		else {
+			GetNode<Button>("HintButton").Hide();
+		}
+	}
+	/*Change if hints added*/
+	private bool HasHint(int lvl, int pillowNum) {
+		if (pillowNum > MaxPillowNum) {
+			return false;
+		}
+		switch (lvl) {
+			case 1: return false;
+			case 2: return (pillowNum == 3) ? false : true;
+			case 3: return true;
+			case 4: return true;
+			default: return false;
+		}
+	}
+	
+	
 	public async void OnLevelComplete(Node2D hedgie)
 	{
 		if (!tutorial)
@@ -199,10 +230,19 @@ public partial class MainGame : Node2D
 		complete.Hide();
 		CurPillowNum = 0;
 		GetRidOfPillows();
+		HideGhostPillows();
 		NumBuns = 0;
 		bun1.Show();
 		bun2.Show();
 		bun3.Show();
+		HintNum = 0;
+		//hide hint button if there are no hints for this level
+		if (!HasHint(levelNum, 1)) {
+			GetNode<Button>("HintButton").Hide();
+		}
+		else {
+			GetNode<Button>("HintButton").Show();
+		}
 		if (levelNum == 1) {
 			tutorial = true;
 			GetNode<Node2D>("Tutorial").Show();
@@ -246,6 +286,11 @@ public partial class MainGame : Node2D
 				MoveOffScreen(true, true, false, true);
 				MoveCounter1(1442, 1145);
 				break;
+		}
+	}
+	private void HideGhostPillows() {
+		for (int i = 1; i <= 3; i++) {
+			GetNode<GhostPillow>("GhostPillow" + i).Hide();
 		}
 	}
 	private void SetBunPos(int bun1X, int bun1Y, int bun2X, int bun2Y, int bun3X, int bun3Y) {

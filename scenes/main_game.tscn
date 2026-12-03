@@ -28,6 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://cia1t4kkqc51m" path="res://assets/thanks_for_playing.png" id="22_5wboo"]
 [ext_resource type="PackedScene" uid="uid://iuoe3r6t2paw" path="res://scenes/level_select_screen.tscn" id="23_6de02"]
 [ext_resource type="Texture2D" uid="uid://dag35mljn38e7" path="res://assets/level_select_button.png" id="24_dcudo"]
+[ext_resource type="PackedScene" uid="uid://m1yl47o7pwdr" path="res://scenes/ghost_pillow.tscn" id="29_307no"]
 
 [sub_resource type="Animation" id="Animation_wjob3"]
 length = 0.001
@@ -397,6 +398,23 @@ texture = ExtResource("22_5wboo")
 [node name="LevelSelectScreen" parent="." unique_id=1675235508 instance=ExtResource("23_6de02")]
 visible = false
 
+[node name="HintButton" type="Button" parent="." unique_id=1433001826]
+offset_left = 1546.0
+offset_top = 1075.0
+offset_right = 1796.0
+offset_bottom = 1175.0
+theme_override_font_sizes/font_size = 60
+text = "Hint"
+
+[node name="GhostPillow1" parent="." unique_id=1165751980 instance=ExtResource("29_307no")]
+pillowNum = 1
+
+[node name="GhostPillow2" parent="." unique_id=963515309 instance=ExtResource("29_307no")]
+pillowNum = 2
+
+[node name="GhostPillow3" parent="." unique_id=198818829 instance=ExtResource("29_307no")]
+pillowNum = 3
+
 [connection signal="body_entered" from="Window" to="." method="OnLevelComplete"]
 [connection signal="body_entered" from="Window" to="Hedgie" method="OnFinishLevel"]
 [connection signal="Lose" from="Hedgie" to="." method="OnLose"]
@@ -413,3 +431,4 @@ visible = false
 [connection signal="pressed" from="StopButton" to="Pillow3" method="OnStop"]
 [connection signal="pressed" from="Complete/Button" to="." method="SetupLevel"]
 [connection signal="pressed" from="Complete/Button2" to="Settings" method="OnLevelSelectPressed"]
+[connection signal="pressed" from="HintButton" to="." method="GiveHint"]
