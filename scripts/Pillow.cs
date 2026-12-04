@@ -76,8 +76,7 @@ public partial class Pillow : StaticBody2D
 		{
 			print = GetNode<MainGame>("..").pillowsUsed[pillowNum-1];
 		}
-		else
-		{
+		else if (parent.Name == "MainGame2") {
 			print = GetNode<MainGame2>("..").pillowsUsed[pillowNum-1];
 		}
 		if (print) {

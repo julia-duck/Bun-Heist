@@ -63,7 +63,7 @@ public partial class GhostPillow : Sprite2D
 				case 7:
 					Show();
 					switch (pillowNum) {
-						case 1: PlacePillow(0.3f, 551, 799); break;
+						case 1: PlacePillow(0.3f, 551, 779); break; //799
 						case 2: PlacePillow(-1.06f, 1787, 320); break;
 					}
 					break;

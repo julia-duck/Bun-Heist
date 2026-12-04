@@ -14,10 +14,10 @@ public partial class MainGame2 : Node2D
 	public Bun bun1;
 	public Bun bun2;
 	public Bun bun3;
-	public static int levelNum = 2;
+	public static int levelNum = 1;
 	
 	public static int LevelsUnlocked = 1;
-	public static int MaxLevels = 7;	
+	public static int MaxLevels = 3; //=//~
 	public Sprite2D bunCounter1;
 	public Sprite2D bunCounter2;
 	public Sprite2D bunCounter3;
@@ -140,22 +140,17 @@ public partial class MainGame2 : Node2D
 		if (NumBuns == 3)
 		{	
 			globalSound.PlaySound("success");
-			if (levelNum <= MaxLevels) {
-				var complete = GetNode<Node2D>("Complete");
-				complete.Show();
-				Button pB = GetNode<Button>("PillowButton");
-				Button startB = GetNode<Button>("StartButton");
-				Button stopB = GetNode<Button>("StopButton");
-				pB.Disabled = true;
-				startB.Disabled = true;
-				stopB.Disabled = true;
-				levelNum ++;
-				if (LevelsUnlocked < levelNum) {
-					LevelsUnlocked = levelNum;
-				}
-			}
-			else {
-				// GetTree().ChangeSceneToFile("res://scenes/main_game.tscn");
+			var complete = GetNode<Node2D>("Complete");
+			complete.Show();
+			Button pB = GetNode<Button>("PillowButton");
+			Button startB = GetNode<Button>("StartButton");
+			Button stopB = GetNode<Button>("StopButton");
+			pB.Disabled = true;
+			startB.Disabled = true;
+			stopB.Disabled = true;
+			levelNum ++;
+			if (LevelsUnlocked < levelNum) {
+				LevelsUnlocked = levelNum;
 			}
 		}
 		else
@@ -171,77 +166,82 @@ public partial class MainGame2 : Node2D
 	}
 
 	public void SetupLevel() {
-		// var complete = GetNode<Node2D>("Complete");
-		// Button pB = GetNode<Button>("PillowButton");
-		// Button startB = GetNode<Button>("StartButton");
-		// Button stopB = GetNode<Button>("StopButton");
-		// pB.Disabled = false;
-		// startB.Disabled = false;
-		// stopB.Disabled = false;
-		// complete.Hide();
-		// CurPillowNum = 0;
-		// GetRidOfPillows();
-		// NumBuns = 0;
-		// bun1.Show();
-		// bun2.Show();
-		// bun3.Show();
-		// switch (levelNum) {
-		// 	case 1:
-		// 		SetBunPos(360, 273, 578, 423, 757, 601);
-		// 		MoveOffScreen(true, true, true, true);
-		// 		break;
-		// 	case 2: 
-		// 		SetBunPos(462, 188, 471, 506, 128, 574);
-		// 		MoveOffScreen(false, true, true, true);
-		// 		MoveLamp(568, 167); 
-		// 		break;
-		// 	case 3: 
-		// 		SetBunPos(671, 859, 945, 663, 1236, 859);
-		// 		MoveOffScreen(true, true, true, true);
-		// 		break;
-		// 	case 4:
-		// 		SetBunPos(1200, 199, 1357, 204, 1509, 202);
-		// 		MoveOffScreen(true, true, true, true);
-		// 		break;
-		// 	case 5: 
-		// 		SetBunPos(1406, 864, 607, 416, 1183, 371); 
-		// 		MoveOffScreen(false, true, true, true); 
-		// 		MoveLamp(1384, 265); 
-		// 		break;
-		// 	case 6:
-		// 		SetBunPos(1778, 295, 928, 305, 1393, 638);
-		// 		MoveOffScreen(false, true, true, false); 
-		// 		MoveBox(926, 811);
-		// 		MoveLamp(1476, 152);
-		// 		break;
-		// 	case 7:
-		// 		SetBunPos(450, 604, 936, 315, 1662, 260);
-		// 		MoveOffScreen(true, true, false, true);
-		// 		MoveCounter1(1442, 1145);
-		// 		break;
-		// }
+		if (levelNum > MaxLevels)
+		{
+			Part2Cutscene.first = false;
+			GetTree().ChangeSceneToFile("res://scenes/part_2_cutscene.tscn");
+		}
+		var complete = GetNode<Node2D>("Complete");
+		Button pB = GetNode<Button>("PillowButton");
+		Button startB = GetNode<Button>("StartButton");
+		Button stopB = GetNode<Button>("StopButton");
+		pB.Disabled = false;
+		startB.Disabled = false;
+		stopB.Disabled = false;
+		complete.Hide();
+		CurPillowNum = 0;
+		GetRidOfPillows();
+		NumBuns = 0;
+		bun1.Show();
+		bun2.Show();
+		bun3.Show();
+		switch (levelNum) {
+			case 1:
+				SetBunPos(952, 953, 1195, 1049, 706, 1043);
+				SetBunUnderwater(true, true, true);
+				MoveOffScreen(true, true, false);
+				MoveSwan(991, 649);
+				break;
+			case 2:
+				SetBunPos(1376, 565, 1257, 978, 634, 940);
+				SetBunUnderwater(false, true, true);
+				MoveOffScreen(false, true, true);
+				MoveDonut1(991, 649);
+				break;
+			case 3:
+				SetBunPos(1049, 200, 1386, 600, 500, 927);
+				SetBunUnderwater(false, true, true);
+				MoveOffScreen(false, true, true);
+				MoveDonut1(1500, 638);
+				break;
+		}
 	}
 	private void SetBunPos(int bun1X, int bun1Y, int bun2X, int bun2Y, int bun3X, int bun3Y) {
 		bun1.Position = new Vector2(bun1X, bun1Y);
 		bun2.Position = new Vector2(bun2X, bun2Y);
 		bun3.Position = new Vector2(bun3X, bun3Y);
 	}
-	// public void MoveLamp(int x, int y) {
-	// 	GetNode<Node2D>("Lamp").Position = new Vector2(x, y);
-	// }
+	public void MoveDonut1(int x, int y) {
+		GetNode<Node2D>("Donut1").Position = new Vector2(x, y);
+	}
+	public void MoveDonut2(int x, int y) {
+		GetNode<Node2D>("Donut2").Position = new Vector2(x, y);
+	}
+	public void MoveSwan(int x, int y) {
+		GetNode<Node2D>("Swan").Position = new Vector2(x, y);
+	}
 
-	// public void MoveOffScreen(bool lampOff, bool c1Off, bool c2Off, bool boxOff) {
-	// 	if (lampOff) {
-	// 		MoveLamp(-200, -200);
-	// 	}
-	// 	if (c1Off) {
-	// 		MoveCounter1(-400, -400);
-	// 	}
-	// 	if (c2Off) {
-	// 		MoveCounter2(-400, -400);
-	// 	}
-	// 	if (boxOff) {
-	// 		MoveBox(-500, -500);
-	// 	}
-	// }
+	//put whether or not the bun is underwater (to decide whether to use the regular or underwater sprite)
+	public void SetBunUnderwater(bool bun1, bool bun2, bool bun3)
+	{
+		GetNode<Bun>("Bun1").Bubble(bun1);
+		GetNode<Bun>("Bun2").Bubble(bun2);
+		GetNode<Bun>("Bun3").Bubble(bun3);
+	}
+
+	public void MoveOffScreen(bool donut1, bool donut2, bool swan)
+	{
+		if (donut1)
+		{
+			MoveDonut1(-500, -500);
+		}
+		if (donut2)
+		{
+			MoveDonut2(-500, -500);
+		}
+		if (swan)
+		{
+			MoveSwan(-500, -500);
+		}
+	}
 }

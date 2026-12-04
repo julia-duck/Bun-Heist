@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dx047xshvosb5" path="res://scenes/bun.tscn" id="12_jka84"]
 [ext_resource type="PackedScene" uid="uid://cyuihgsv3evhs" path="res://scenes/pillow_button.tscn" id="13_voohx"]
 [ext_resource type="PackedScene" uid="uid://1moagmc7avfo" path="res://scenes/start_button.tscn" id="14_jka84"]
+[ext_resource type="PackedScene" uid="uid://d3fg0tsrsq7d5" path="res://scenes/swan.tscn" id="15_6k06n"]
 [ext_resource type="PackedScene" uid="uid://poc02j64xflg" path="res://scenes/stop_button.tscn" id="15_k44c1"]
 [ext_resource type="StyleBox" uid="uid://dolh240kpf2rr" path="res://scenes/text_panel.tres" id="15_mc0bl"]
 [ext_resource type="Texture2D" uid="uid://baq6er1gien8h" path="res://assets/level_complete.png" id="17_k44c1"]
@@ -86,14 +87,14 @@ texture = ExtResource("3_56dwf")
 centered = false
 
 [node name="Arrow" type="Sprite2D" parent="." unique_id=969225604]
-position = Vector2(1430, 250)
-rotation = -0.5235988
+position = Vector2(1408.0001, 371.99997)
+rotation = -0.6981317
 texture = ExtResource("4_hta7q")
 centered = false
 
 [node name="Window" parent="." unique_id=754531406 instance=ExtResource("3_i7gl5")]
-position = Vector2(1448, 50)
-scale = Vector2(7, 1)
+position = Vector2(1717, 116)
+scale = Vector2(2.5, 1)
 
 [node name="Walls" type="Node" parent="." unique_id=1867592704]
 
@@ -158,18 +159,28 @@ pillowNum = 3
 position = Vector2(0, 160)
 
 [node name="Hedgie" parent="." unique_id=415763027 instance=ExtResource("5_mtpnv")]
-position = Vector2(1700, 183)
+position = Vector2(1649, 247)
 collision_mask = 121
-StartX = 1700
-StartY = 184
-StartVelocity = -350
+StartX = 1649
+StartY = 247
+StartVelocity = -250
+
+[node name="Donut1" parent="." unique_id=1275240357 instance=ExtResource("12_8780a")]
+position = Vector2(1500, 638)
+
+[node name="Donut2" parent="." unique_id=99378329 instance=ExtResource("12_8780a")]
+visible = false
+frame = 1
+
+[node name="Swan" parent="." unique_id=1170282187 instance=ExtResource("15_6k06n")]
+position = Vector2(-500, -500)
 
 [node name="Water" type="Area2D" parent="." unique_id=1684244233]
 collision_layer = 64
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Water" unique_id=813881150]
-position = Vector2(960, 980)
+position = Vector2(900, 549)
 shape = SubResource("RectangleShape2D_jif1a")
 debug_color = Color(0.31791767, 0.57672125, 0.6681891, 0.41960785)
 
@@ -178,22 +189,14 @@ position = Vector2(0, -210)
 texture = ExtResource("2_i7p2m")
 centered = false
 
-[node name="Donut" parent="." unique_id=1275240357 instance=ExtResource("12_8780a")]
-position = Vector2(1407, 338)
-
-[node name="Donut2" parent="." unique_id=99378329 instance=ExtResource("12_8780a")]
-position = Vector2(-368, -312)
-
 [node name="Bun1" parent="." unique_id=1610711815 instance=ExtResource("12_jka84")]
-position = Vector2(729, 868)
-underwater = true
+position = Vector2(1049, 94)
 
 [node name="Bun2" parent="." unique_id=404368310 instance=ExtResource("12_jka84")]
-position = Vector2(988, 665)
+position = Vector2(1195, 1049)
 
 [node name="Bun3" parent="." unique_id=639973914 instance=ExtResource("12_jka84")]
-position = Vector2(1236, 859)
-underwater = true
+position = Vector2(258, 927)
 
 [node name="Baker" type="Sprite2D" parent="." unique_id=922491391]
 z_index = 3
@@ -231,6 +234,7 @@ text = "Get all 3 buns to continue to the next level!
 (Press \"retreat\" to retry)"
 
 [node name="BunCounter" type="Node2D" parent="." unique_id=1059675528]
+z_index = 101
 
 [node name="Sillou1" type="Sprite2D" parent="BunCounter" unique_id=1174182570]
 position = Vector2(95, 1112.5)

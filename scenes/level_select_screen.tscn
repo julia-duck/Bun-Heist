@@ -7,133 +7,146 @@
 [ext_resource type="Texture2D" uid="uid://dnfjukfa80m2n" path="res://assets/level_icons.png" id="4_c2qqo"]
 [ext_resource type="StyleBox" uid="uid://dolh240kpf2rr" path="res://scenes/text_panel.tres" id="6_wn31c"]
 [ext_resource type="StyleBox" uid="uid://8rmk4t0kywlb" path="res://assets/button_hover_pressed.tres" id="7_wgrkc"]
+[ext_resource type="Texture2D" uid="uid://drvp0kw31o6tm" path="res://assets/pool_party.png" id="8_5bvo4"]
+[ext_resource type="Texture2D" uid="uid://clprt4l052mvd" path="res://assets/level_select_arrow.png" id="8_55cte"]
+[ext_resource type="Texture2D" uid="uid://be6mubuv0t767" path="res://assets/filter.png" id="9_55cte"]
+[ext_resource type="Texture2D" uid="uid://syttesecd7ob" path="res://assets/water.png" id="10_mgs17"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_wgrkc"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_55cte"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_5mrkc"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_mgs17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6xtd"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(130, 0, 128, 120)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_on843"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_jmx7b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_m0epc"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(260, 0, 128, 115)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_5bvo4"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_32lt4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ktsqx"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(390, 0, 128, 115)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_55cte"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_jo5hh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mgs17"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(0, 115, 128, 115)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_mgs17"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_onfqf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jmx7b"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(130, 115, 128, 115)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_jmx7b"]
+[sub_resource type="ButtonGroup" id="ButtonGroup_03ysb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2qqo"]
 atlas = ExtResource("4_c2qqo")
 region = Rect2(260, 115, 128, 115)
 
+[sub_resource type="ButtonGroup" id="ButtonGroup_h53kq"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_bs80d"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_s6q41"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_7c55e"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_uv1hx"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_eqboi"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_wq5n5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bvo4"]
+bg_color = Color(0.101960786, 0.047058824, 0.019607844, 1)
+
 [node name="LevelSelectScreen" type="CanvasLayer" unique_id=1675235508]
 script = ExtResource("1_k72sg")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=934516542]
+[node name="Part1" type="Node2D" parent="." unique_id=1766747533]
+
+[node name="Background" type="Sprite2D" parent="Part1" unique_id=934516542]
 self_modulate = Color(0.96, 0.91999996, 0.91199994, 1)
 texture = ExtResource("2_k72sg")
 centered = false
 
-[node name="Label" type="Label" parent="." unique_id=1919161194]
-offset_top = 47.0
-offset_right = 1900.0
-offset_bottom = 157.0
-theme_override_colors/font_color = Color(0.95596343, 0.9559633, 0.95596343, 1)
-theme_override_fonts/font = ExtResource("3_u571p")
-theme_override_font_sizes/font_size = 80
-text = "Level Select"
-horizontal_alignment = 1
-
-[node name="LevelNum1" parent="." unique_id=1968310907 instance=ExtResource("1_0emvf")]
+[node name="LevelNum1" parent="Part1" unique_id=1968310907 instance=ExtResource("1_0emvf")]
 offset_left = 568.0
 offset_top = 268.0
 offset_right = 748.0
 offset_bottom = 421.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_wgrkc")
+button_group = SubResource("ButtonGroup_55cte")
 ButtonNum = 1
 
-[node name="LevelNum2" parent="." unique_id=1703839518 instance=ExtResource("1_0emvf")]
+[node name="LevelNum2" parent="Part1" unique_id=1703839518 instance=ExtResource("1_0emvf")]
 offset_left = 768.0
 offset_top = 268.0
 offset_right = 953.0
 offset_bottom = 421.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5mrkc")
+button_group = SubResource("ButtonGroup_mgs17")
 icon = SubResource("AtlasTexture_e6xtd")
 ButtonNum = 2
 
-[node name="LevelNum3" parent="." unique_id=917985927 instance=ExtResource("1_0emvf")]
+[node name="LevelNum3" parent="Part1" unique_id=917985927 instance=ExtResource("1_0emvf")]
 offset_left = 968.0
 offset_top = 268.0
 offset_right = 1153.0
 offset_bottom = 421.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_on843")
+button_group = SubResource("ButtonGroup_jmx7b")
 icon = SubResource("AtlasTexture_m0epc")
 ButtonNum = 3
 
-[node name="LevelNum4" parent="." unique_id=1333353695 instance=ExtResource("1_0emvf")]
+[node name="LevelNum4" parent="Part1" unique_id=1333353695 instance=ExtResource("1_0emvf")]
 offset_left = 1168.0
 offset_top = 268.0
 offset_right = 1353.0
 offset_bottom = 421.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5bvo4")
+button_group = SubResource("ButtonGroup_32lt4")
 icon = SubResource("AtlasTexture_ktsqx")
 ButtonNum = 4
 
-[node name="LevelNum5" parent="." unique_id=1471077069 instance=ExtResource("1_0emvf")]
+[node name="LevelNum5" parent="Part1" unique_id=1471077069 instance=ExtResource("1_0emvf")]
 offset_left = 668.0
 offset_top = 422.0
 offset_right = 853.0
 offset_bottom = 575.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_55cte")
+button_group = SubResource("ButtonGroup_jo5hh")
 icon = SubResource("AtlasTexture_mgs17")
 ButtonNum = 5
 
-[node name="LevelNum6" parent="." unique_id=189732293 instance=ExtResource("1_0emvf")]
+[node name="LevelNum6" parent="Part1" unique_id=189732293 instance=ExtResource("1_0emvf")]
 offset_left = 868.0
 offset_top = 422.0
 offset_right = 1053.0
 offset_bottom = 575.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_mgs17")
+button_group = SubResource("ButtonGroup_onfqf")
 icon = SubResource("AtlasTexture_jmx7b")
 ButtonNum = 6
 
-[node name="LevelNum7" parent="." unique_id=505163444 instance=ExtResource("1_0emvf")]
+[node name="LevelNum7" parent="Part1" unique_id=505163444 instance=ExtResource("1_0emvf")]
 offset_left = 1068.0
 offset_top = 422.0
 offset_right = 1253.0
 offset_bottom = 575.0
 toggle_mode = true
-button_group = SubResource("ButtonGroup_jmx7b")
+button_group = SubResource("ButtonGroup_03ysb")
 icon = SubResource("AtlasTexture_c2qqo")
 ButtonNum = 7
 
-[node name="Select" type="Button" parent="." unique_id=1705087122]
+[node name="Select" type="Button" parent="Part1" unique_id=1705087122]
 offset_left = 757.0
 offset_top = 822.0
 offset_right = 1157.0
@@ -145,34 +158,185 @@ theme_override_styles/hover = ExtResource("7_wgrkc")
 theme_override_styles/hover_pressed = ExtResource("7_wgrkc")
 text = "Select"
 
-[node name="Exit" type="Button" parent="." unique_id=1393979904]
+[node name="ToPart2" type="Button" parent="Part1" unique_id=1249729373]
+visible = false
+offset_left = 1765.0
+offset_top = 515.0
+offset_right = 1895.0
+offset_bottom = 645.0
+icon = ExtResource("8_55cte")
+flat = true
+
+[node name="Part2" type="Node2D" parent="." unique_id=1602908103]
+
+[node name="Background" type="Sprite2D" parent="Part2" unique_id=389184430]
+texture = ExtResource("8_5bvo4")
+centered = false
+
+[node name="WaterSprite" type="Sprite2D" parent="Part2" unique_id=1524048922]
+texture = ExtResource("10_mgs17")
+centered = false
+
+[node name="Background2" type="Sprite2D" parent="Part2" unique_id=1167076566]
+position = Vector2(0, -200)
+texture = ExtResource("9_55cte")
+centered = false
+
+[node name="Background3" type="Sprite2D" parent="Part2" unique_id=91616900]
+position = Vector2(0, -200)
+texture = ExtResource("9_55cte")
+centered = false
+
+[node name="Background4" type="Sprite2D" parent="Part2" unique_id=574682513]
+position = Vector2(0, -200)
+texture = ExtResource("9_55cte")
+centered = false
+
+[node name="LevelNum1" parent="Part2" unique_id=616316918 instance=ExtResource("1_0emvf")]
+offset_left = 568.0
+offset_top = 268.0
+offset_right = 748.0
+offset_bottom = 421.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_h53kq")
+ButtonNum = 1
+
+[node name="LevelNum2" parent="Part2" unique_id=1608590005 instance=ExtResource("1_0emvf")]
+offset_left = 768.0
+offset_top = 268.0
+offset_right = 953.0
+offset_bottom = 421.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_bs80d")
+icon = SubResource("AtlasTexture_e6xtd")
+ButtonNum = 2
+
+[node name="LevelNum3" parent="Part2" unique_id=131004518 instance=ExtResource("1_0emvf")]
+offset_left = 968.0
+offset_top = 268.0
+offset_right = 1153.0
+offset_bottom = 421.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_s6q41")
+icon = SubResource("AtlasTexture_m0epc")
+ButtonNum = 3
+
+[node name="LevelNum4" parent="Part2" unique_id=1188001141 instance=ExtResource("1_0emvf")]
+visible = false
+offset_left = 1168.0
+offset_top = 268.0
+offset_right = 1353.0
+offset_bottom = 421.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7c55e")
+icon = SubResource("AtlasTexture_ktsqx")
+ButtonNum = 4
+
+[node name="LevelNum5" parent="Part2" unique_id=794799046 instance=ExtResource("1_0emvf")]
+visible = false
+offset_left = 668.0
+offset_top = 422.0
+offset_right = 853.0
+offset_bottom = 575.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_uv1hx")
+icon = SubResource("AtlasTexture_mgs17")
+ButtonNum = 5
+
+[node name="LevelNum6" parent="Part2" unique_id=1724859604 instance=ExtResource("1_0emvf")]
+visible = false
+offset_left = 868.0
+offset_top = 422.0
+offset_right = 1053.0
+offset_bottom = 575.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_eqboi")
+icon = SubResource("AtlasTexture_jmx7b")
+ButtonNum = 6
+
+[node name="LevelNum7" parent="Part2" unique_id=1981839947 instance=ExtResource("1_0emvf")]
+visible = false
+offset_left = 1068.0
+offset_top = 422.0
+offset_right = 1253.0
+offset_bottom = 575.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_wq5n5")
+icon = SubResource("AtlasTexture_c2qqo")
+ButtonNum = 7
+
+[node name="Select" type="Button" parent="Part2" unique_id=1194215773]
+offset_left = 757.0
+offset_top = 822.0
+offset_right = 1157.0
+offset_bottom = 952.0
+theme_override_fonts/font = ExtResource("3_u571p")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = ExtResource("6_wn31c")
+theme_override_styles/hover = ExtResource("7_wgrkc")
+theme_override_styles/hover_pressed = ExtResource("7_wgrkc")
+text = "Select"
+
+[node name="ToPart1" type="Button" parent="Part2" unique_id=1274930232]
+offset_left = 150.0
+offset_top = 650.0
+offset_right = 280.0
+offset_bottom = 780.0
+rotation = 3.1415927
+icon = ExtResource("8_55cte")
+flat = true
+
+[node name="Label" type="Label" parent="." unique_id=1919161194]
+offset_left = 660.0
+offset_top = 50.0
+offset_right = 1260.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.95596343, 0.9559633, 0.95596343, 1)
+theme_override_fonts/font = ExtResource("3_u571p")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = ExtResource("6_wn31c")
+text = "Level Select"
+horizontal_alignment = 1
+
+[node name="LevelSelected" type="Label" parent="." unique_id=990923485]
+offset_left = 460.0
+offset_top = 650.0
+offset_right = 1460.0
+offset_bottom = 770.0
+theme_override_colors/font_color = Color(0.9852814, 0.9852814, 0.9852814, 1)
+theme_override_fonts/font = ExtResource("3_u571p")
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_5bvo4")
+text = "You Selected: Level 1"
+horizontal_alignment = 1
+
+[node name="Exit" type="Button" parent="." unique_id=1795656963]
 offset_left = 1727.0
 offset_top = 28.0
 offset_right = 1866.0
-offset_bottom = 103.0
+offset_bottom = 140.0
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = ExtResource("6_wn31c")
 theme_override_styles/hover = ExtResource("7_wgrkc")
 theme_override_styles/hover_pressed_mirrored = ExtResource("7_wgrkc")
 text = "X"
 
-[node name="LevelSelected" type="Label" parent="." unique_id=713896760]
-offset_left = -3.0
-offset_top = 672.0
-offset_right = 1917.0
-offset_bottom = 776.0
-theme_override_colors/font_color = Color(0.9852814, 0.9852814, 0.9852814, 1)
-theme_override_fonts/font = ExtResource("3_u571p")
-theme_override_font_sizes/font_size = 80
-text = "You Selected: Level 1"
-horizontal_alignment = 1
-
-[connection signal="pressed" from="LevelNum1" to="LevelNum1" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum2" to="LevelNum2" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum3" to="LevelNum3" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum4" to="LevelNum4" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum5" to="LevelNum5" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum6" to="LevelNum6" method="OnButtonPressed"]
-[connection signal="pressed" from="LevelNum7" to="LevelNum7" method="OnButtonPressed"]
-[connection signal="pressed" from="Select" to="." method="OnSelectLevel"]
+[connection signal="pressed" from="Part1/LevelNum1" to="Part1/LevelNum1" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum2" to="Part1/LevelNum2" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum3" to="Part1/LevelNum3" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum4" to="Part1/LevelNum4" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum5" to="Part1/LevelNum5" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum6" to="Part1/LevelNum6" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/LevelNum7" to="Part1/LevelNum7" method="OnButtonPressed"]
+[connection signal="pressed" from="Part1/Select" to="." method="OnSelectLevel"]
+[connection signal="pressed" from="Part1/ToPart2" to="." method="OnPart2Click"]
+[connection signal="pressed" from="Part2/LevelNum1" to="Part2/LevelNum1" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum2" to="Part2/LevelNum2" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum3" to="Part2/LevelNum3" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum4" to="Part2/LevelNum4" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum5" to="Part2/LevelNum5" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum6" to="Part2/LevelNum6" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/LevelNum7" to="Part2/LevelNum7" method="OnButtonPressed"]
+[connection signal="pressed" from="Part2/Select" to="." method="OnSelectLevel"]
+[connection signal="pressed" from="Part2/ToPart1" to="." method="OnPart1Click"]
 [connection signal="pressed" from="Exit" to="." method="OnExit"]

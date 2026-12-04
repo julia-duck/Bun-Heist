@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://d3fg0tsrsq7d5"]
+
+[ext_resource type="Texture2D" uid="uid://d06ug4vso5530" path="res://assets/swan.png" id="1_chpe5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rqnho"]
+radius = 79.0
+height = 411.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jif1a"]
+radius = 42.591595
+height = 199.2243
+
+[node name="Swan" type="Sprite2D" unique_id=1275240357]
+texture = ExtResource("1_chpe5")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=143944385]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1321784753]
+position = Vector2(-27.5, 134)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_rqnho")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1329844868]
+position = Vector2(114, -118)
+rotation = 0.5235988
+shape = SubResource("CapsuleShape2D_jif1a")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D" unique_id=750606341]
+position = Vector2(134, 24)
+rotation = -0.44505897
+shape = SubResource("CapsuleShape2D_jif1a")

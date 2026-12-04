@@ -4,12 +4,12 @@ using System;
 public partial class Bun : Area2D
 {
 	[Export]
-	public bool underwater {get; set;} = false;
+	public bool Underwater {get; set;} = false;
 	public GlobalSound globalSound;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		if (underwater)
+		if (Underwater)
 		{
 			GetNode<Node2D>("Bubble").Show();
 		}
@@ -42,5 +42,17 @@ public partial class Bun : Area2D
 	public void EnableShape() {
 		CollisionShape2D colShape = GetNode<CollisionShape2D>("CollisionShape2D");
 		colShape.Disabled = false;
+	}
+
+	public void Bubble(bool yes)
+	{
+		if (yes)
+		{
+			GetNode<Node2D>("Bubble").Show();
+		}
+		else
+		{
+			GetNode<Node2D>("Bubble").Hide();
+		}
 	}
 }

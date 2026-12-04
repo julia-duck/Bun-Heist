@@ -40,14 +40,15 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_es4n0")
 [node name="LevelSelectButton" type="Button" parent="Panel" unique_id=215377667]
 z_index = 4096
 layout_mode = 0
-offset_left = 84.0
-offset_top = 294.0
-offset_right = 439.0
-offset_bottom = 453.0
+offset_left = 265.0
+offset_top = 177.0
+offset_right = 620.0
+offset_bottom = 336.0
 icon = ExtResource("3_es4n0")
 flat = true
 
 [node name="QuitGameButton" type="Button" parent="Panel" unique_id=1076803819]
+visible = false
 layout_mode = 0
 offset_left = 466.0
 offset_top = 289.0
@@ -57,6 +58,7 @@ icon = ExtResource("5_es4n0")
 flat = true
 
 [node name="Sound" type="Sprite2D" parent="Panel" unique_id=498381858]
+visible = false
 position = Vector2(150, 137)
 texture = ExtResource("6_gis3k")
 
