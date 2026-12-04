@@ -16,7 +16,7 @@ public partial class MainGame2 : Node2D
 	public Bun bun3;
 	public int HintNum = 0;
 	
-	public static int levelNum = 2;
+	public static int levelNum = 1;
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 3; //=//~
 	public Sprite2D bunCounter1;
@@ -210,6 +210,14 @@ public partial class MainGame2 : Node2D
 		complete.Hide();
 		CurPillowNum = 0;
 		GetRidOfPillows();
+		HintNum = 0;
+		HideGhostPillows();
+		if (!HasHint(levelNum, 1)) {
+			GetNode<Button>("HintButton").Hide();
+		}
+		else {
+			GetNode<Button>("HintButton").Show();
+		}
 		NumBuns = 0;
 		bun1.Show();
 		bun2.Show();
@@ -233,6 +241,11 @@ public partial class MainGame2 : Node2D
 				MoveOffScreen(false, true, true);
 				MoveDonut1(1500, 638);
 				break;
+		}
+	}
+	private void HideGhostPillows() {
+		for (int i = 1; i <= 3; i++) {
+			GetNode<GhostPillowPool>("GhostPillowPool" + i).Hide();
 		}
 	}
 	private void SetBunPos(int bun1X, int bun1Y, int bun2X, int bun2Y, int bun3X, int bun3Y) {

@@ -22,9 +22,9 @@ public partial class GhostPillowPool : Sprite2D
 				case 1: 
 					Show();
 					switch (pillowNum) {
-						case 1: PlacePillow(-0.97f, 1393, 1127); break;
-						case 2: PlacePillow(0.66f, 481, 1058); break;
-						case 3: PlacePillow(0.18f, 860, 466); break;
+						case 1: PlacePillow(0.6067672f, 343, 885); break;
+						case 2: PlacePillow(-0.5549957f, 1271, 1106); break;
+						case 3: PlacePillow(-3.9614599f, 680, 54); break;
 						default: Hide(); break;
 					}
 					break;
