@@ -14,8 +14,9 @@ public partial class MainGame2 : Node2D
 	public Bun bun1;
 	public Bun bun2;
 	public Bun bun3;
-	public static int levelNum = 1;
+	public int HintNum = 0;
 	
+	public static int levelNum = 2;
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 3; //=//~
 	public Sprite2D bunCounter1;
@@ -75,6 +76,34 @@ public partial class MainGame2 : Node2D
 		}
 		else if (NumBuns == 2) {
 			bunCounter3.Hide();
+		}
+	}
+	public void GiveHint() {
+		if (HintNum < MaxPillowNum) {
+			HintNum++;
+			for (int i = 1; i <= 3; i++) {
+				GetNode<GhostPillowPool>("GhostPillowPool" + i).ShowPillowHint();
+			}
+			if (!HasHint(levelNum, HintNum + 1)) {
+				GetNode<Button>("HintButton").Hide();
+			}
+		}
+		else {
+			GetNode<Button>("HintButton").Hide();
+		}
+	}
+	/*Change if hints added*/
+	private bool HasHint(int lvl, int pillowNum) {
+		if (pillowNum > MaxPillowNum) {
+			return false;
+		}
+		switch (lvl) {
+			case 1: return true;
+			case 2: return true;
+			case 3: return false;
+			case 4: return false;
+			case 5: return false;
+			default: return false;
 		}
 	}
 	

@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://dag35mljn38e7" path="res://assets/level_select_button.png" id="19_mc0bl"]
 [ext_resource type="PackedScene" uid="uid://cl4mc46qh3p6p" path="res://scenes/settings.tscn" id="21_56dwf"]
 [ext_resource type="PackedScene" uid="uid://iuoe3r6t2paw" path="res://scenes/level_select_screen.tscn" id="22_hta7q"]
+[ext_resource type="PackedScene" uid="uid://ipm1wjrie8iv" path="res://scenes/ghost_pillow_pool.tscn" id="27_rd2ip"]
+[ext_resource type="Texture2D" uid="uid://ddo4f0iv73ogk" path="res://assets/hint_button.png" id="28_k5xp0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jif1a"]
 size = Vector2(1920, 440)
@@ -290,6 +292,25 @@ flat = true
 [node name="LevelSelectScreen" parent="." unique_id=1675235508 instance=ExtResource("22_hta7q")]
 visible = false
 
+[node name="GhostPillowPool1" parent="." unique_id=1165751980 instance=ExtResource("27_rd2ip")]
+pillowNum = 1
+
+[node name="GhostPillowPool2" parent="." unique_id=1468631369 instance=ExtResource("27_rd2ip")]
+pillowNum = 2
+
+[node name="GhostPillowPool3" parent="." unique_id=1490384243 instance=ExtResource("27_rd2ip")]
+pillowNum = 3
+
+[node name="HintButton" type="Button" parent="." unique_id=659540020]
+offset_left = 1644.0
+offset_top = 1068.0
+offset_right = 1894.0
+offset_bottom = 1176.0
+theme_override_font_sizes/font_size = 60
+text = "Hint"
+icon = ExtResource("28_k5xp0")
+flat = true
+
 [connection signal="body_entered" from="Window" to="." method="OnLevelComplete"]
 [connection signal="body_entered" from="Window" to="Hedgie" method="OnFinishLevel"]
 [connection signal="pressed" from="PillowButton" to="." method="OnPillowButtonClick"]
@@ -308,3 +329,4 @@ visible = false
 [connection signal="body_exited" from="Water" to="Hedgie" method="OnExitWater"]
 [connection signal="pressed" from="Complete/Button" to="." method="SetupLevel"]
 [connection signal="pressed" from="Complete/Button2" to="Settings" method="OnLevelSelectPressed"]
+[connection signal="pressed" from="HintButton" to="." method="GiveHint"]
