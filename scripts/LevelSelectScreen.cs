@@ -31,7 +31,10 @@ public partial class LevelSelectScreen : CanvasLayer
 		Hide();
 	}
 	public void UpdateSelectedLevel(int lvl) {
-		GetNode<Label>("LevelSelected").Text = "You Selected: Level " + lvl; 
+		GetNode<Label>("LevelSelected").Text = "You Selected: Level " + lvl;
+		GetNode<Button>("LevelNum" + LevelSelected).SelfModulate = new Color("ffffff");
+		GetNode<Button>("LevelNum" + lvl).SelfModulate = new Color("8c8c8c");
+		LevelSelected = lvl;
 	}
 	
 }

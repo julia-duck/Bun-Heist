@@ -30,9 +30,11 @@ public partial class GhostPillow : Sprite2D
 				case 3: 
 					Show();
 					switch (pillowNum) {
-						case 1: PlacePillow(0.36f, 669, 943); break;
-						case 2: PlacePillow(-2.9f, 1181, 300); break;
-						case 3: PlacePillow(-0.37f, 1250, 934); break;
+						// case 1: PlacePillow(0.36f, 669, 943); break;
+						// case 2: PlacePillow(-2.9f, 1181, 300); break;
+						// case 3: PlacePillow(-0.37f, 1250, 934); break;
+						case 1: PlacePillow(-0.08f, 639, 1005); break;
+						case 2: PlacePillow(-0.73f, 1251, 970); break;
 					}
 					break;
 				case 4: 
@@ -41,6 +43,28 @@ public partial class GhostPillow : Sprite2D
 						case 1: PlacePillow(0.481f, 631, 817); break;
 						case 2: PlacePillow(-2.416f, 1651, 100); break;
 						case 3: PlacePillow(-0.64f, 1086, 796); break;
+					}
+					break;
+				case 5:
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(0f, 711, 748); break;
+						case 2: PlacePillow(-0.69f, 1465, 961); break;
+					}
+					break;
+				case 6:
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(0f, 1571, 945); break;
+						case 2: PlacePillow(0f, 537, 614); break;
+						case 3: PlacePillow(-0.92f, 1874, 650); break;
+					}
+					break;
+				case 7:
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(0.3f, 551, 799); break;
+						case 2: PlacePillow(-1.06f, 1787, 320); break;
 					}
 					break;
 			}

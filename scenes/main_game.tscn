@@ -25,10 +25,10 @@
 [ext_resource type="PackedScene" uid="uid://dhu337mhgwvyu" path="res://scenes/counter.tscn" id="17_vnsdt"]
 [ext_resource type="Texture2D" uid="uid://baq6er1gien8h" path="res://assets/level_complete.png" id="19_5luka"]
 [ext_resource type="Texture2D" uid="uid://ckwoittw30t4c" path="res://assets/continue.png" id="20_yu8cv"]
-[ext_resource type="Texture2D" uid="uid://cia1t4kkqc51m" path="res://assets/thanks_for_playing.png" id="22_5wboo"]
 [ext_resource type="PackedScene" uid="uid://iuoe3r6t2paw" path="res://scenes/level_select_screen.tscn" id="23_6de02"]
 [ext_resource type="Texture2D" uid="uid://dag35mljn38e7" path="res://assets/level_select_button.png" id="24_dcudo"]
 [ext_resource type="PackedScene" uid="uid://m1yl47o7pwdr" path="res://scenes/ghost_pillow.tscn" id="29_307no"]
+[ext_resource type="Texture2D" uid="uid://ddo4f0iv73ogk" path="res://assets/hint_button.png" id="29_rr87q"]
 
 [sub_resource type="Animation" id="Animation_wjob3"]
 length = 0.001
@@ -215,13 +215,13 @@ mouse_filter = 2
 theme_override_styles/panel = ExtResource("5_wdxbp")
 
 [node name="Label" type="Label" parent="Tutorial/IntroTutorial" unique_id=681270530]
-custom_maximum_size = Vector2(520, -1)
+custom_maximum_size = Vector2(535, -1)
 layout_mode = 0
-offset_left = 36.0
-offset_top = 40.0
-offset_right = 586.0
-offset_bottom = 127.0
-theme_override_font_sizes/font_size = 30
+offset_left = 26.0
+offset_top = 38.0
+offset_right = 561.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 32
 text = "Help Mavin collect all the hot cross buns AND make it back to the start without getting caught!"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -229,9 +229,9 @@ autowrap_mode = 2
 [node name="OkButton" type="Button" parent="Tutorial/IntroTutorial" unique_id=929169729]
 layout_mode = 0
 offset_left = 234.0
-offset_top = 187.0
+offset_top = 223.0
 offset_right = 349.0
-offset_bottom = 295.0
+offset_bottom = 331.0
 icon = ExtResource("6_on6n6")
 flat = true
 
@@ -339,6 +339,7 @@ position = Vector2(960, 1080)
 texture = ExtResource("13_wjob3")
 
 [node name="Complete" type="Sprite2D" parent="." unique_id=786887332]
+visible = false
 z_index = 200
 position = Vector2(0, 400)
 texture = ExtResource("19_5luka")
@@ -388,23 +389,18 @@ texture = ExtResource("15_sp04v")
 position = Vector2(375, 1112.5)
 texture = ExtResource("15_sp04v")
 
-[node name="Thanks" type="Sprite2D" parent="." unique_id=642726382]
-visible = false
-z_index = 4096
-position = Vector2(957.00006, 595.00006)
-scale = Vector2(1.05625, 1.0591667)
-texture = ExtResource("22_5wboo")
-
 [node name="LevelSelectScreen" parent="." unique_id=1675235508 instance=ExtResource("23_6de02")]
 visible = false
 
 [node name="HintButton" type="Button" parent="." unique_id=1433001826]
-offset_left = 1546.0
-offset_top = 1075.0
-offset_right = 1796.0
-offset_bottom = 1175.0
+offset_left = 1644.0
+offset_top = 1068.0
+offset_right = 1894.0
+offset_bottom = 1176.0
 theme_override_font_sizes/font_size = 60
 text = "Hint"
+icon = ExtResource("29_rr87q")
+flat = true
 
 [node name="GhostPillow1" parent="." unique_id=1165751980 instance=ExtResource("29_307no")]
 pillowNum = 1

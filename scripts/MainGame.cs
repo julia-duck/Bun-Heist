@@ -21,11 +21,11 @@ public partial class MainGame : Node2D
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 7;
 	public static bool tutorial = false;
+	public static bool tutorialDone = false;
 	
 	public Sprite2D bunCounter1;
 	public Sprite2D bunCounter2;
 	public Sprite2D bunCounter3;
-	public Sprite2D thanksScreen;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -36,14 +36,12 @@ public partial class MainGame : Node2D
 		bunCounter1 = GetNode<Sprite2D>("BunCounter/BunGet1");
 		bunCounter2 = GetNode<Sprite2D>("BunCounter/BunGet2");
 		bunCounter3 = GetNode<Sprite2D>("BunCounter/BunGet3");
-		thanksScreen = GetNode<Sprite2D>("Thanks");
-		thanksScreen.Hide();
 
 		for (int i = 1; i <= MaxPillowNum; i++) {
 			pillowsUsed.Add(false);
 			int rand = GD.RandRange(0, 4);
 			GetNode<Pillow>("Pillow" + i).SetRandFrame(rand);
-			GetNode<Pillow>("Pillow" + i).Show();
+			// GetNode<Pillow>("Pillow" + i).Show();
 		}
 		bun1 = GetNode<Bun>("Bun1");
 		bun2 = GetNode<Bun>("Bun2");
@@ -176,6 +174,9 @@ public partial class MainGame : Node2D
 			case 2: return (pillowNum == 3) ? false : true;
 			case 3: return true;
 			case 4: return true;
+			case 5: return (pillowNum == 3) ? false : true;
+			case 6: return true;
+			case 7: return (pillowNum == 3) ? false : true;
 			default: return false;
 		}
 	}
@@ -188,22 +189,18 @@ public partial class MainGame : Node2D
 			if (NumBuns == 3)
 			{	
 				globalSound.PlaySound("success");
-				if (levelNum <= MaxLevels) {
-					var complete = GetNode<Node2D>("Complete");
-					complete.Show();
-					Button pB = GetNode<Button>("PillowButton");
-					Button startB = GetNode<Button>("StartButton");
-					Button stopB = GetNode<Button>("StopButton");
-					pB.Disabled = true;
-					startB.Disabled = true;
-					stopB.Disabled = true;
-					levelNum ++;
-					if (LevelsUnlocked < levelNum) {
-						LevelsUnlocked = levelNum;
-					}
-				}
-				else {
-					thanksScreen.Show();
+				var complete = GetNode<Node2D>("Complete");
+				complete.Show();
+				Button pB = GetNode<Button>("PillowButton");
+				Button startB = GetNode<Button>("StartButton");
+				Button stopB = GetNode<Button>("StopButton");
+				//=
+				pB.Disabled = true;
+				startB.Disabled = true;
+				stopB.Disabled = true;
+				levelNum ++;
+				if (LevelsUnlocked < levelNum) {
+					LevelsUnlocked = levelNum;
 				}
 			}
 			else
@@ -220,6 +217,10 @@ public partial class MainGame : Node2D
 	}
 
 	public void SetupLevel() {
+		if (levelNum > MaxLevels)
+		{
+			GetTree().ChangeSceneToFile("res://scenes/part_2_cutscene.tscn");
+		}
 		var complete = GetNode<Node2D>("Complete");
 		Button pB = GetNode<Button>("PillowButton");
 		Button startB = GetNode<Button>("StartButton");
@@ -236,6 +237,11 @@ public partial class MainGame : Node2D
 		bun2.Show();
 		bun3.Show();
 		HintNum = 0;
+		//randomize pillow colors
+		for (int i = 1; i <= MaxPillowNum; i++) {
+			int rand = GD.RandRange(0, 4);
+			GetNode<Pillow>("Pillow" + i).SetRandFrame(rand);
+		}
 		//hide hint button if there are no hints for this level
 		if (!HasHint(levelNum, 1)) {
 			GetNode<Button>("HintButton").Hide();
@@ -243,7 +249,7 @@ public partial class MainGame : Node2D
 		else {
 			GetNode<Button>("HintButton").Show();
 		}
-		if (levelNum == 1) {
+		if (levelNum == 1 && !tutorialDone) {
 			tutorial = true;
 			GetNode<Node2D>("Tutorial").Show();
 			Tutorial();
@@ -279,7 +285,7 @@ public partial class MainGame : Node2D
 				SetBunPos(1778, 295, 928, 305, 1393, 638);
 				MoveOffScreen(false, true, true, false); 
 				MoveBox(926, 811);
-				MoveLamp(1476, 152);
+				MoveLamp(1476, 132); //=
 				break;
 			case 7:
 				SetBunPos(450, 604, 936, 315, 1662, 260);
@@ -374,5 +380,6 @@ public partial class MainGame : Node2D
 		tutorial = false;
 		OnRetreatButtonClick();
 		GetNode<Hedgie>("Hedgie").OnStopPhysics();
+		tutorialDone = true;
 	}
 }

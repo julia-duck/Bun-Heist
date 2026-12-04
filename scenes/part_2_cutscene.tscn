@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dcsiyih6hkbvw"]
 
+[ext_resource type="Script" uid="uid://bilak8po0idwn" path="res://scenes/Part2Cutscene.cs" id="1_6fu2j"]
 [ext_resource type="Texture2D" uid="uid://c3uh5sy60imhv" path="res://assets/part2cutscenes.png" id="1_m1x8j"]
 [ext_resource type="Texture2D" uid="uid://dab65me4etgko" path="res://assets/bun.png" id="2_fpp00"]
 [ext_resource type="Texture2D" uid="uid://drvp0kw31o6tm" path="res://assets/pool_party.png" id="3_6n04f"]
@@ -259,10 +260,10 @@ _data = {
 }
 
 [node name="Part2Cutscene" type="Node2D" unique_id=140556438]
+script = ExtResource("1_6fu2j")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=404968038]
 libraries/ = SubResource("AnimationLibrary_1wail")
-autoplay = &"part_2_cutscene"
 
 [node name="Cutscene" type="Sprite2D" parent="." unique_id=718523309]
 texture = ExtResource("1_m1x8j")

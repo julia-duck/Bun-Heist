@@ -141,6 +141,7 @@ offset_bottom = 952.0
 theme_override_fonts/font = ExtResource("3_u571p")
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = ExtResource("6_wn31c")
+theme_override_styles/hover = ExtResource("7_wgrkc")
 theme_override_styles/hover_pressed = ExtResource("7_wgrkc")
 text = "Select"
 
@@ -151,6 +152,7 @@ offset_right = 1866.0
 offset_bottom = 103.0
 theme_override_font_sizes/font_size = 70
 theme_override_styles/normal = ExtResource("6_wn31c")
+theme_override_styles/hover = ExtResource("7_wgrkc")
 theme_override_styles/hover_pressed_mirrored = ExtResource("7_wgrkc")
 text = "X"
 
