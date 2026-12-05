@@ -60,10 +60,6 @@ region = Rect2(260, 115, 128, 115)
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_uv1hx"]
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_eqboi"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_wq5n5"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5bvo4"]
 bg_color = Color(0.101960786, 0.047058824, 0.019607844, 1)
 
@@ -154,6 +150,7 @@ offset_bottom = 952.0
 theme_override_fonts/font = ExtResource("3_u571p")
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = ExtResource("6_wn31c")
+theme_override_styles/pressed = ExtResource("7_wgrkc")
 theme_override_styles/hover = ExtResource("7_wgrkc")
 theme_override_styles/hover_pressed = ExtResource("7_wgrkc")
 text = "Select"
@@ -244,28 +241,6 @@ button_group = SubResource("ButtonGroup_uv1hx")
 icon = SubResource("AtlasTexture_mgs17")
 ButtonNum = 5
 
-[node name="LevelNum6" parent="Part2" unique_id=1724859604 instance=ExtResource("1_0emvf")]
-visible = false
-offset_left = 868.0
-offset_top = 422.0
-offset_right = 1053.0
-offset_bottom = 575.0
-toggle_mode = true
-button_group = SubResource("ButtonGroup_eqboi")
-icon = SubResource("AtlasTexture_jmx7b")
-ButtonNum = 6
-
-[node name="LevelNum7" parent="Part2" unique_id=1981839947 instance=ExtResource("1_0emvf")]
-visible = false
-offset_left = 1068.0
-offset_top = 422.0
-offset_right = 1253.0
-offset_bottom = 575.0
-toggle_mode = true
-button_group = SubResource("ButtonGroup_wq5n5")
-icon = SubResource("AtlasTexture_c2qqo")
-ButtonNum = 7
-
 [node name="Select" type="Button" parent="Part2" unique_id=1194215773]
 offset_left = 757.0
 offset_top = 822.0
@@ -336,8 +311,6 @@ text = "X"
 [connection signal="pressed" from="Part2/LevelNum3" to="Part2/LevelNum3" method="OnButtonPressed"]
 [connection signal="pressed" from="Part2/LevelNum4" to="Part2/LevelNum4" method="OnButtonPressed"]
 [connection signal="pressed" from="Part2/LevelNum5" to="Part2/LevelNum5" method="OnButtonPressed"]
-[connection signal="pressed" from="Part2/LevelNum6" to="Part2/LevelNum6" method="OnButtonPressed"]
-[connection signal="pressed" from="Part2/LevelNum7" to="Part2/LevelNum7" method="OnButtonPressed"]
 [connection signal="pressed" from="Part2/Select" to="." method="OnSelectLevel"]
 [connection signal="pressed" from="Part2/ToPart1" to="." method="OnPart1Click"]
 [connection signal="pressed" from="Exit" to="." method="OnExit"]

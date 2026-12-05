@@ -32,4 +32,9 @@ public partial class Settings : CanvasLayer
 		GetParent().GetNode<LevelSelectScreen>("LevelSelectScreen").OnShow();
 		panel.Hide();
 	}
+
+	public void OnQuitPressed()
+	{
+		
+	}
 }

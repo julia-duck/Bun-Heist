@@ -5,8 +5,9 @@ public partial class LevelSelectScreen : CanvasLayer
 {
 	public int LevelSelected = 1;
 	public int NumLevels = 7;
-	public static bool part2Unlocked = true;//false; //= //change to true for testing world 2
-	public static bool part1 = false;//true; //= //change to false for testing world 2
+	public int NumLevelsPart2 = 5;
+	public static bool part2Unlocked = false;//false; //= //change to true for testing world 2
+	public static bool part1 = true;//true; //= //change to false for testing world 2
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -19,17 +20,29 @@ public partial class LevelSelectScreen : CanvasLayer
 	}
 	public void OnShow()
 	{
-		for (int i = 1; i <= NumLevels; i++) {
-			GetNode<LevelNum>("Part1/LevelNum" + i).OnLevelSelectOpen();
-			GetNode<LevelNum>("Part2/LevelNum" + i).OnLevelSelectOpen();
-		}
-		if (part2Unlocked)
+		// GD.Print(part2Unlocked);//=
+		if (part1)
 		{
-			GetNode<Button>("Part1/ToPart2").Show();
+			GetNode<Node2D>("Part2").Hide();
+			for (int i = 1; i <= NumLevels; i++) {
+				GetNode<LevelNum>("Part1/LevelNum" + i).OnLevelSelectOpen();
+			}
+			if (part2Unlocked)
+			{
+				GetNode<Button>("Part1/ToPart2").Show();
+			}
+			else
+			{
+				GetNode<Button>("Part1/ToPart2").Hide();
+			}
 		}
 		else
 		{
-			GetNode<Button>("Part1/ToPart2").Hide();
+			GetNode<Node2D>("Part2").Show();
+			for (int i = 1; i <= NumLevelsPart2; i ++)
+			{
+				GetNode<LevelNum>("Part2/LevelNum" + i).OnLevelSelectOpen();
+			}
 		}
 		Show();
 	}
@@ -51,7 +64,7 @@ public partial class LevelSelectScreen : CanvasLayer
 			MainGame2.levelNum = LevelSelected;
 			if (GetParent().Name != "MainGame2")
 			{
-					GetTree().ChangeSceneToFile("res://scenes/main_game_2.tscn");
+				GetTree().ChangeSceneToFile("res://scenes/main_game_2.tscn");
 			}
 			else
 			{
@@ -82,12 +95,14 @@ public partial class LevelSelectScreen : CanvasLayer
 	public void OnPart1Click()
 	{
 		part1 = true;
-		GetNode<Node2D>("Part2").Hide();
+		UpdateSelectedLevel(1);
+		OnShow();
 	}
 	public void OnPart2Click()
 	{
 		part1 = false;
-		GetNode<Node2D>("Part2").Show();
+		UpdateSelectedLevel(1);
+		OnShow();
 	}
 	
 }

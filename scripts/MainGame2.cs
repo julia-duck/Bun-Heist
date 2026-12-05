@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.Threading.Tasks.Dataflow;
 
 public partial class MainGame2 : Node2D
 {
@@ -174,9 +175,9 @@ public partial class MainGame2 : Node2D
 			Button pB = GetNode<Button>("PillowButton");
 			Button startB = GetNode<Button>("StartButton");
 			Button stopB = GetNode<Button>("StopButton");
-			// pB.Disabled = true;
-			// startB.Disabled = true;
-			// stopB.Disabled = true;
+			pB.Disabled = true;
+			startB.Disabled = true;
+			stopB.Disabled = true;
 			levelNum ++;
 			if (LevelsUnlocked < levelNum) {
 				LevelsUnlocked = levelNum;

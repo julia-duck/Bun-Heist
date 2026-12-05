@@ -83,7 +83,7 @@ public partial class Pillow : StaticBody2D
 			// GD.Print("Pillow " + pillowNum);
 			// GD.Print("Rotation: " + Rotation);
 			// GD.Print("Coordinates: (" + Position.X + ", " + Position.Y + ")");
-			GD.Print("Parameters: (" + Rotation + "f, " + Position.X + ", " + Position.Y + ")");		
+			GD.Print("Parameters for pillow " + pillowNum + " : (" + Rotation + "f, " + Position.X + ", " + Position.Y + ")");		
 		}
 		
 	}

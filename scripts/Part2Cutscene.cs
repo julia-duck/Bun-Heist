@@ -27,4 +27,9 @@ public partial class Part2Cutscene : Node2D
 	public override void _Process(double delta)
 	{
 	}
+	public void OnBackButtonPressed()
+	{
+		MainGame2.levelNum = MainGame2.MaxLevels;
+		GetTree().ChangeSceneToFile("res://scenes/main_game_2.tscn");
+	}
 }

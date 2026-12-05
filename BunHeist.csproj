@@ -14,4 +14,8 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <DefaultItemExcludes>$(DefaultItemExcludes);BunHeist.web/**</DefaultItemExcludes>
     </PropertyGroup>
+    <!-- added by the 2dog tool: properties 2dog hosts need that were not already set -->
+    <PropertyGroup>
+        <DefaultItemExcludes>$(DefaultItemExcludes);BunHeist.web2/**</DefaultItemExcludes>
+    </PropertyGroup>
 </Project>
