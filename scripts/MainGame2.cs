@@ -16,7 +16,7 @@ public partial class MainGame2 : Node2D
 	public Bun bun3;
 	public int HintNum = 0;
 	
-	public static int levelNum = 2;
+	public static int levelNum = 1;
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 5; //=//~
 	public Sprite2D bunCounter1;
