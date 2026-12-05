@@ -17,7 +17,7 @@ public partial class MainGame : Node2D
 	public int HintNum = 0;
 	
 	
-	public static int levelNum = 1;
+	public static int levelNum = 3;
 	public static int LevelsUnlocked = 1;
 	public static int MaxLevels = 7;
 	public static bool tutorial = false;
