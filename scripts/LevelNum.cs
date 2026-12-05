@@ -26,7 +26,7 @@ public partial class LevelNum : Button
 			Disabled = true;
 			Hide();
 		}
-		//=debug (unlock all levels)
+		// //=debug (unlock all levels)
 		// Disabled = false;
 		// Show();
 	}

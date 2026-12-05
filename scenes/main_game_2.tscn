@@ -168,14 +168,14 @@ StartY = 247
 StartVelocity = -350
 
 [node name="Donut1" parent="." unique_id=1275240357 instance=ExtResource("12_8780a")]
-position = Vector2(1500, 638)
+position = Vector2(1600, 638)
 
 [node name="Donut2" parent="." unique_id=99378329 instance=ExtResource("12_8780a")]
-visible = false
+position = Vector2(985, 638)
 frame = 1
 
 [node name="Swan" parent="." unique_id=1170282187 instance=ExtResource("15_6k06n")]
-position = Vector2(-500, -500)
+position = Vector2(350, 638)
 
 [node name="Water" type="Area2D" parent="." unique_id=1684244233]
 collision_layer = 64
@@ -192,13 +192,13 @@ texture = ExtResource("2_i7p2m")
 centered = false
 
 [node name="Bun1" parent="." unique_id=1610711815 instance=ExtResource("12_jka84")]
-position = Vector2(1049, 94)
+position = Vector2(1150, 374)
 
 [node name="Bun2" parent="." unique_id=404368310 instance=ExtResource("12_jka84")]
-position = Vector2(1195, 1049)
+position = Vector2(1274, 914)
 
 [node name="Bun3" parent="." unique_id=639973914 instance=ExtResource("12_jka84")]
-position = Vector2(258, 927)
+position = Vector2(628, 995)
 
 [node name="Baker" type="Sprite2D" parent="." unique_id=922491391]
 z_index = 3

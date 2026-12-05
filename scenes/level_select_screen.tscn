@@ -168,6 +168,7 @@ icon = ExtResource("8_55cte")
 flat = true
 
 [node name="Part2" type="Node2D" parent="." unique_id=1602908103]
+visible = false
 
 [node name="Background" type="Sprite2D" parent="Part2" unique_id=389184430]
 texture = ExtResource("8_5bvo4")

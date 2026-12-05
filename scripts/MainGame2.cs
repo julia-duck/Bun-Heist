@@ -18,7 +18,7 @@ public partial class MainGame2 : Node2D
 	
 	public static int levelNum = 2;
 	public static int LevelsUnlocked = 1;
-	public static int MaxLevels = 3; //=//~
+	public static int MaxLevels = 5; //=//~
 	public Sprite2D bunCounter1;
 	public Sprite2D bunCounter2;
 	public Sprite2D bunCounter3;
@@ -47,7 +47,7 @@ public partial class MainGame2 : Node2D
 		//bun3.Show();
 		globalSound = GetNode<GlobalSound>("/root/GlobalSound");
 		SetupLevel(); //comment out for testing levels
-		
+		LevelSelectScreen.part1 = false;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -240,6 +240,20 @@ public partial class MainGame2 : Node2D
 				SetBunUnderwater(false, true, true);
 				MoveOffScreen(false, true, true);
 				MoveDonut1(1500, 638);
+				break;
+			case 4:
+				SetBunPos(1071, 693, 220, 323, 280, 993);
+				SetBunUnderwater(false, false, true);
+				MoveOffScreen(true, true, false);
+				MoveSwan(333, 641);
+				break;
+			case 5:
+				SetBunPos(1272, 919, 628, 995, 1150, 374);
+				SetBunUnderwater(true, true, false);
+				MoveOffScreen(true, true, false);
+				MoveDonut1(1600, 638);
+				MoveDonut2(985, 638);
+				MoveSwan(350, 638);
 				break;
 		}
 	}

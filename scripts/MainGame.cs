@@ -219,6 +219,7 @@ public partial class MainGame : Node2D
 	public void SetupLevel() {
 		if (levelNum > MaxLevels)
 		{
+			LevelSelectScreen.part2Unlocked = true;
 			GetTree().ChangeSceneToFile("res://scenes/part_2_cutscene.tscn");
 		}
 		var complete = GetNode<Node2D>("Complete");
