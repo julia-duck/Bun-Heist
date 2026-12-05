@@ -76,7 +76,6 @@ public partial class Hedgie : CharacterBody2D
 
 	public void OnStartPhysics()
 	{
-		OnStopPhysics();
 		EnablePhysics = true;
 		Position = new Godot.Vector2(StartX, StartY);
 		Velocity = new Godot.Vector2(StartVelocity, 0);
@@ -86,6 +85,7 @@ public partial class Hedgie : CharacterBody2D
 	{
 		EnablePhysics = false;
 		Position = new Godot.Vector2(StartX, StartY);
+		Velocity = Godot.Vector2.Zero;
 	}
 	public void OnFinishLevel(Node2D player)
 	{

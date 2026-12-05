@@ -102,7 +102,7 @@ public partial class MainGame2 : Node2D
 			case 2: return true;
 			case 3: return true;
 			case 4: return (pillowNum >= 2) ? false : true;
-			case 5: return true;
+			case 5: return (pillowNum == 3) ? false : true;;
 			default: return false;
 		}
 	}
@@ -251,11 +251,10 @@ public partial class MainGame2 : Node2D
 				MoveSwan(333, 641);
 				break;
 			case 5:
-				SetBunPos(1272, 919, 628, 1050, 1150, 374);
+				SetBunPos(1272, 919, 628, 1100, 1150, 374);
 				SetBunUnderwater(true, true, false);
-				MoveOffScreen(true, true, false);
+				MoveOffScreen(false, true, false);
 				MoveDonut1(350, 638);
-				MoveDonut2(985, 638);
 				MoveSwan(1600, 638);
 				break;
 		}
