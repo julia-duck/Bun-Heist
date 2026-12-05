@@ -32,9 +32,9 @@ flat = true
 [node name="Panel" type="Panel" parent="." unique_id=1952396027]
 visible = false
 offset_left = 867.0
-offset_top = 127.0
+offset_top = 147.0
 offset_right = 1767.0
-offset_bottom = 627.0
+offset_bottom = 647.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_es4n0")
 
 [node name="LevelSelectButton" type="Button" parent="Panel" unique_id=215377667]

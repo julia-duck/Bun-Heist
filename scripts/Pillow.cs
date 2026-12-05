@@ -80,9 +80,10 @@ public partial class Pillow : StaticBody2D
 			print = GetNode<MainGame2>("..").pillowsUsed[pillowNum-1];
 		}
 		if (print) {
-			GD.Print("Pillow " + pillowNum);
-			GD.Print("Rotation: " + Rotation);
-			GD.Print("Coordinates: (" + Position.X + ", " + Position.Y + ")");			
+			// GD.Print("Pillow " + pillowNum);
+			// GD.Print("Rotation: " + Rotation);
+			// GD.Print("Coordinates: (" + Position.X + ", " + Position.Y + ")");
+			GD.Print("Parameters: (" + Rotation + "f, " + Position.X + ", " + Position.Y + ")");		
 		}
 		
 	}
