@@ -5,8 +5,8 @@ public partial class LevelSelectScreen : CanvasLayer
 {
 	public int LevelSelected = 1;
 	public int NumLevels = 7;
-	public static bool part2Unlocked = false;//false; //= //change to true for testing world 2
-	public static bool part1 = true;//true; //= //change to false for testing world 2
+	public static bool part2Unlocked = true;//false; //= //change to true for testing world 2
+	public static bool part1 = false;//true; //= //change to false for testing world 2
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{

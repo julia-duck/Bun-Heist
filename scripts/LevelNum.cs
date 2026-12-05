@@ -18,17 +18,17 @@ public partial class LevelNum : Button
 	}
 	public void OnLevelSelectOpen()
 	{
-		if (MainGame.LevelsUnlocked >= ButtonNum) {
-			Disabled = false;
-			Show();
-		}
-		else {
-			Disabled = true;
-			Hide();
-		}
+		// if (MainGame.LevelsUnlocked >= ButtonNum) {
+		// 	Disabled = false;
+		// 	Show();
+		// }
+		// else {
+		// 	Disabled = true;
+		// 	Hide();
+		// }
 		// //=debug (unlock all levels)
-		// Disabled = false;
-		// Show();
+		Disabled = false;
+		Show();
 	}
 	public void OnButtonPressed() {
 		GetParent().GetNode<LevelSelectScreen>("..").UpdateSelectedLevel(ButtonNum);

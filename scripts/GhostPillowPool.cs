@@ -37,6 +37,30 @@ public partial class GhostPillowPool : Sprite2D
 						default: Hide(); break;
 					}
 					break;
+				case 3: 
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(-0.14743717f, 1349, 729); break;
+						case 2: PlacePillow(0.5446508f, 193, 778); break;
+						default: Hide(); break;
+					}
+					break;
+				case 4: 
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(0.70311016f, 535, 903); break;
+						default: Hide(); break;
+					}
+					break;
+				case 5: 
+					Show();
+					switch (pillowNum) {
+						case 1: PlacePillow(0.9113108f, 1051, 779); break;
+						case 2: PlacePillow(1.3642603f, 503, 852); break;
+						case 3: PlacePillow(-4.6880035f, 582, 370); break;
+						default: Hide(); break;
+					}
+					break;
 			}
 		}
 	}

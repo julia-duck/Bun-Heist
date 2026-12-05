@@ -100,9 +100,9 @@ public partial class MainGame2 : Node2D
 		switch (lvl) {
 			case 1: return true;
 			case 2: return true;
-			case 3: return false;
-			case 4: return false;
-			case 5: return false;
+			case 3: return true;
+			case 4: return (pillowNum >= 2) ? false : true;
+			case 5: return true;
 			default: return false;
 		}
 	}
@@ -174,9 +174,9 @@ public partial class MainGame2 : Node2D
 			Button pB = GetNode<Button>("PillowButton");
 			Button startB = GetNode<Button>("StartButton");
 			Button stopB = GetNode<Button>("StopButton");
-			pB.Disabled = true;
-			startB.Disabled = true;
-			stopB.Disabled = true;
+			// pB.Disabled = true;
+			// startB.Disabled = true;
+			// stopB.Disabled = true;
 			levelNum ++;
 			if (LevelsUnlocked < levelNum) {
 				LevelsUnlocked = levelNum;
@@ -236,24 +236,27 @@ public partial class MainGame2 : Node2D
 				MoveDonut1(991, 649);
 				break;
 			case 3:
-				SetBunPos(1049, 200, 1386, 600, 500, 927);
-				SetBunUnderwater(false, true, true);
-				MoveOffScreen(false, true, true);
-				MoveDonut1(1500, 638);
+				SetBunPos(1153, 442, 256, 727, 975, 177);
+				SetBunUnderwater(false, false, false);
+				MoveOffScreen(false, false, false);
+				MoveDonut1(1600, 638);
+				MoveDonut2(1158, 638);
+				MoveSwan(712, 638);
 				break;
 			case 4:
-				SetBunPos(1071, 693, 220, 323, 280, 993);
+				// SetBunPos(1071, 693, 975, 177, 574, 879);
+				SetBunPos(1071, 693, 1150, 374, 574, 879);
 				SetBunUnderwater(false, false, true);
 				MoveOffScreen(true, true, false);
 				MoveSwan(333, 641);
 				break;
 			case 5:
-				SetBunPos(1272, 919, 628, 995, 1150, 374);
+				SetBunPos(1272, 919, 628, 1050, 1150, 374);
 				SetBunUnderwater(true, true, false);
 				MoveOffScreen(true, true, false);
-				MoveDonut1(1600, 638);
+				MoveDonut1(350, 638);
 				MoveDonut2(985, 638);
-				MoveSwan(350, 638);
+				MoveSwan(1600, 638);
 				break;
 		}
 	}
