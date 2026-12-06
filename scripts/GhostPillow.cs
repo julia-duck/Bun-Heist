@@ -44,8 +44,11 @@ public partial class GhostPillow : Sprite2D
 						// case 2: PlacePillow(-2.416f, 1651, 100); break;
 						// case 3: PlacePillow(-0.64f, 1086, 796); break;
 						// case 1: PlacePillow(-2.4383621f, 1658, 104); break;
-						case 1: PlacePillow(-1.056345f, 1902, 388); break;
-						case 2: PlacePillow(1.5549246f, 57, 49); break;
+						// case 1: PlacePillow(-1.056345f, 1902, 388); break;
+						// case 2	: PlacePillow(1.5549246f, 57, 49); break;
+						case 1: PlacePillow(0.4756952f, 629, 819);break;
+						case 2: PlacePillow(-2.3968225f, 1655, 106);break;
+						case 3: PlacePillow(-0.26916748f, 1058, 828);break;
 					}
 					break;
 				case 5:

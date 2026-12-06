@@ -18,7 +18,7 @@ public partial class MainGame : Node2D
 	
 	
 	public static int levelNum = 1;
-	public static int LevelsUnlocked = 7;//=
+	public static int LevelsUnlocked = 1;//=
 	public static int MaxLevels = 7;
 	public static bool tutorial = false;
 	public static bool tutorialDone = false;
@@ -173,7 +173,7 @@ public partial class MainGame : Node2D
 			case 1: return false;
 			case 2: return (pillowNum == 3) ? false : true;
 			case 3: return true;
-			case 4: return (pillowNum == 3) ? false : true;
+			case 4: return true;//(pillowNum == 3) ? false : true;
 			case 5: return (pillowNum == 3) ? false : true;
 			case 6: return true;
 			case 7: return (pillowNum == 3) ? false : true;

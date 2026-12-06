@@ -18,4 +18,8 @@
     <PropertyGroup>
         <DefaultItemExcludes>$(DefaultItemExcludes);BunHeist.web2/**</DefaultItemExcludes>
     </PropertyGroup>
+    <!-- added by the 2dog tool: properties 2dog hosts need that were not already set -->
+    <PropertyGroup>
+        <DefaultItemExcludes>$(DefaultItemExcludes);BunHeist.web3/**</DefaultItemExcludes>
+    </PropertyGroup>
 </Project>

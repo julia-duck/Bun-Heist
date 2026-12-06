@@ -13,4 +13,8 @@
     <BuildType Project="Debug" />
     <Build Project="false" />
   </Project>
+  <Project Path="BunHeist.web3/BunHeist.web3.csproj">
+    <BuildType Project="Debug" />
+    <Build Project="false" />
+  </Project>
 </Solution>
